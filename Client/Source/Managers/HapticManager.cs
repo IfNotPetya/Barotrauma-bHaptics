@@ -30,5 +30,11 @@ namespace BarotraumabHaptics.Source.Managers
                 return -1;
             }
         }
+
+        public static void Reset()
+        {
+            ActiveExplosionCount = 0;
+            ActiveTurretLaunchCount = 0;
+        }
     }
 }

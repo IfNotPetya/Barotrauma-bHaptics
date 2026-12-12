@@ -4,6 +4,23 @@ namespace BarotraumabHaptics.Source.Managers
 {
     public static class DeviceManager
     {
+        public enum DeviceType
+        {
+            Suit,
+            LeftSleeve,
+            RightSleeve,
+
+            Visor,
+            LeftTactosyHands,
+            RightTactosyHands,
+
+            LeftTactosyFeet,
+            RightTactosyFeet,
+
+            LeftGlove,
+            RightGlove
+        }
+
         public static bool IsSuitConnected { get; private set; }
         public static bool IsLeftSleeveConnected { get; private set; }
         public static bool IsRightSleeveConnected { get; private set; }
@@ -14,15 +31,20 @@ namespace BarotraumabHaptics.Source.Managers
         {
             if(!ConnectionManager.IsConnected)
             {
-                IsSuitConnected = false;
-                IsLeftSleeveConnected = false;
-                IsRightSleeveConnected = false;
+                Reset();
                 return;
             }
 
-            IsSuitConnected = BhapticsSDK2Wrapper.isbHapticsConnected(0);
-            IsLeftSleeveConnected = BhapticsSDK2Wrapper.isbHapticsConnected(1);
-            IsRightSleeveConnected = BhapticsSDK2Wrapper.isbHapticsConnected(2);
+            IsSuitConnected = BhapticsSDK2Wrapper.isbHapticsConnected((int)DeviceType.Suit);
+            IsLeftSleeveConnected = BhapticsSDK2Wrapper.isbHapticsConnected((int)DeviceType.LeftSleeve);
+            IsRightSleeveConnected = BhapticsSDK2Wrapper.isbHapticsConnected((int)DeviceType.RightSleeve);
+        }
+
+        public static void Reset()
+        {
+            IsSuitConnected = false;
+            IsLeftSleeveConnected = false;
+            IsRightSleeveConnected = false;
         }
     }
 }

@@ -1,58 +1,53 @@
 ﻿using Barotrauma;
 using Barotrauma.LuaCs;
 using Barotrauma.LuaCs.Data;
-using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
 
 namespace BarotraumabHaptics.Source.Managers
 {
     public static class ConfigurationManager
     {
         // General
-        public static ISettingBase<bool> Enabled { get; private set; }
-        public static ISettingRangeBase<float> GlobalIntensity { get; private set; }
-        public static ISettingBase<bool> StartupEnabled { get; private set; }
+        public static ISettingBase<bool> Enabled { get; private set; } = null!;
+        public static ISettingRangeBase<float> GlobalIntensity { get; private set; } = null!;
+        public static ISettingBase<bool> StartupEnabled { get; private set; } = null!;
 
         // Damage
-        public static ISettingBase<bool> DamageEnabled { get; private set; }
-        public static ISettingRangeBase<float> DamageIntensity { get; private set; }
-        public static ISettingRangeBase<float> MinimumDamage { get; private set; }
-        public static ISettingRangeBase<float> MaximumIntensityDamage { get; private set; }
+        public static ISettingBase<bool> DamageEnabled { get; private set; } = null!;
+        public static ISettingRangeBase<float> DamageIntensity { get; private set; } = null!;
+        public static ISettingRangeBase<float> MinimumDamage { get; private set; } = null!;
+        public static ISettingRangeBase<float> MaximumIntensityDamage { get; private set; } = null!;
 
         // Combat
-        public static ISettingBase<bool> RangedRecoilEnabled { get; private set; }
-        public static ISettingRangeBase<float> RangedRecoilIntensity { get; private set; }
+        public static ISettingBase<bool> RangedRecoilEnabled { get; private set; } = null!;
+        public static ISettingRangeBase<float> RangedRecoilIntensity { get; private set; } = null!;
 
-        public static ISettingBase<bool> MeleeRecoilEnabled { get; private set; }
-        public static ISettingRangeBase<float> MeleeRecoilIntensity { get; private set; }
+        public static ISettingBase<bool> MeleeRecoilEnabled { get; private set; } = null!;
+        public static ISettingRangeBase<float> MeleeRecoilIntensity { get; private set; } = null!;
 
-        public static ISettingBase<bool> ExplosionEnabled { get; private set; }
-        public static ISettingRangeBase<float> ExplosionIntensity { get; private set; }
+        public static ISettingBase<bool> ExplosionEnabled { get; private set; } = null!;
+        public static ISettingRangeBase<float> ExplosionIntensity { get; private set; } = null!;
 
         // Health
-        public static ISettingBase<bool> HeartbeatEnabled { get; private set; }
-        public static ISettingRangeBase<float> HeartbeatIntensity { get; private set; }
+        public static ISettingBase<bool> HeartbeatEnabled { get; private set; } = null!;
+        public static ISettingRangeBase<float> HeartbeatIntensity { get; private set; } = null!;
 
-        public static ISettingRangeBase<float> HealthThreshold { get; private set; }
-        public static ISettingRangeBase<float> OxygenThreshold { get; private set; }
+        public static ISettingRangeBase<float> HealthThreshold { get; private set; } = null!;
+        public static ISettingRangeBase<float> OxygenThreshold { get; private set; } = null!;
 
-        public static ISettingRangeBase<int> MinimumBPM { get; private set; }
-        public static ISettingRangeBase<int> MaximumBPM { get; private set; }
+        public static ISettingRangeBase<int> MinimumBPM { get; private set; } = null!;
+        public static ISettingRangeBase<int> MaximumBPM { get; private set; } = null!;
 
-        public static ISettingBase<bool> DeathHeartbeatEnabled { get; private set; }
-        public static ISettingRangeBase<float> DeathHeartbeatIntensity { get; private set; }
+        public static ISettingBase<bool> DeathHeartbeatEnabled { get; private set; } = null!;
+        public static ISettingRangeBase<float> DeathHeartbeatIntensity { get; private set; } = null!;
 
-        public static ISettingBase<bool> ElectricShockEnabled { get; private set; }
-        public static ISettingRangeBase<float> ElectricShockIntensity { get; private set; }
+        public static ISettingBase<bool> ElectricShockEnabled { get; private set; } = null!;
+        public static ISettingRangeBase<float> ElectricShockIntensity { get; private set; } = null!;
 
-        public static ISettingBase<bool> FireEnabled { get; private set; }
-        public static ISettingRangeBase<float> FireIntensity { get; private set; }
+        public static ISettingBase<bool> FireEnabled { get; private set; } = null!;
+        public static ISettingRangeBase<float> FireIntensity { get; private set; } = null!;
 
-        public static ISettingBase<bool> CPREnabled { get; private set; }
-        public static ISettingRangeBase<float> CPRIntensity { get; private set; }
+        public static ISettingBase<bool> CPREnabled { get; private set; } = null!;
+        public static ISettingRangeBase<float> CPRIntensity { get; private set; } = null!;
 
         public static bool IsInitialized { get; private set; }
 
@@ -125,6 +120,11 @@ namespace BarotraumabHaptics.Source.Managers
                 return setting;
 
             throw new InvalidOperationException($"Configuration setting '{name}' not found.");
+        }
+
+        public static void Reset()
+        {
+            IsInitialized = false;
         }
     }
 }

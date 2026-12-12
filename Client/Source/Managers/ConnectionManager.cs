@@ -66,8 +66,18 @@ namespace BarotraumabHaptics.Source.Managers
 
         public static void Dispose()
         {
-            SetState(ConnectionState.Disposed);
-            BhapticsSDK2Wrapper.bHapticsShutdown();
+            try
+            {
+                BhapticsSDK2Wrapper.bHapticsShutdown();
+            }
+            catch (Exception ex)
+            {
+                LuaCsLogger.LogError($"[bHaptics] Failed to shutdown bHaptics SDK2! Error: {ex.ToString()}");
+            }
+            finally
+            {
+                SetState(ConnectionState.Disposed);
+            }
         }
     }
 }
