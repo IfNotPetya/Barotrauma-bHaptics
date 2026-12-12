@@ -15,7 +15,7 @@ namespace BarotraumabHaptics.Source.Patches
             __state = false;
             if (user == null || projectile == null)
                 return;
-            HapticManager.IsTurretFiring++;
+            HapticManager.ActiveTurretLaunchCount++;
             __state = true;
         }
 
@@ -23,7 +23,7 @@ namespace BarotraumabHaptics.Source.Patches
         private static void Finalizer(bool __state)
         {
             if(__state)
-                HapticManager.IsTurretFiring--;
+                HapticManager.ActiveTurretLaunchCount--;
         }
     }
 }

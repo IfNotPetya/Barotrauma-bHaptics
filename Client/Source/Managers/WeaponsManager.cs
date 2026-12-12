@@ -140,6 +140,7 @@ namespace BarotraumabHaptics.Source.Managers
                 case "huskstinger":
                     return MeleeWeaponType.Slash;
 
+                // Medical Items
                 case "liquidoxygenite":
                 case "sufforinantidote":
                 case "adrenaline":

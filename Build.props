@@ -1,9 +1,9 @@
 <Project>
     <ItemGroup Condition="'$(BuildTarget)' != ''">
-      <PackageReference Include="Barotrauma.ReferenceAssemblies.Vanilla.Publicized" Version="*-*" PrivateAssets="all" />
-      <PackageReference Include="Barotrauma.ReferenceAssemblies.Libraries" Version="*-*" PrivateAssets="all" />
+      <PackageReference Include="Barotrauma.ReferenceAssemblies.Vanilla.Publicized" Version="1.15.38.1" PrivateAssets="all" />
+      <PackageReference Include="Barotrauma.ReferenceAssemblies.Libraries" Version="1.15.38.1" PrivateAssets="all" />
 
-      <PackageReference Include="LuaCsForBarotraumaPlugin.$(BuildTarget)" Version="*-*" />
+      <PackageReference Include="LuaCsForBarotraumaPlugin.$(BuildTarget)" Version="1.0.2" />
       <PackageReference Include="HarmonyX" Version="2.16.1" />
     </ItemGroup>
     

@@ -7,8 +7,7 @@ using static BarotraumabHaptics.Source.Utilities.Methods;
 
 namespace BarotraumabHaptics.Source.Patches
 {
-    
-    [HarmonyPatch(typeof(Character), "DamageLimb")]
+    [HarmonyPatch(typeof(Character), nameof(Character.DamageLimb))]
     internal static class CharacterDamageLimbPatch
     {
         [HarmonyPostfix]
@@ -20,7 +19,7 @@ namespace BarotraumabHaptics.Source.Patches
             if (Character.Controlled == null || __instance != Character.Controlled || hitLimb == null || __result.Damage <= 0)
                 return;
 
-            if (HapticManager.IsExplosionActive > 0)
+            if (HapticManager.ActiveExplosionCount > 0)
                 return;
 
             if (__result.Damage < ConfigurationManager.MinimumDamage.Value)
@@ -34,7 +33,7 @@ namespace BarotraumabHaptics.Source.Patches
             bool angleAxis = false;
 
             DAMAGE_EVENT damageEvent = GetDamageEvent(hitLimb.type);
-            if (damageEvent == DAMAGE_EVENT.TORSO || damageEvent == DAMAGE_EVENT.WRAIST)
+            if (damageEvent == DAMAGE_EVENT.TORSO || damageEvent == DAMAGE_EVENT.WAIST)
                 angleAxis = true;
 
             float offsetY = damageEvent == DAMAGE_EVENT.TORSO ? GetTorsoOffset(hitLimb, worldPosition) : 0f;

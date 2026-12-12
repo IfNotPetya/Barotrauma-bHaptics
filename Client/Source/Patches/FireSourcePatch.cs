@@ -5,7 +5,7 @@ using System.Diagnostics;
 
 namespace BarotraumabHaptics.Source.Patches
 {
-    [HarmonyPatch(nameof(FireSource), "DamageCharacters")]
+    [HarmonyPatch(nameof(FireSource), nameof(FireSource.DamageCharacters))]
     internal static class FireSourcePatch
     {
         private static readonly Stopwatch _fireCooldown = new();

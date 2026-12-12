@@ -20,7 +20,7 @@ namespace BarotraumabHaptics.Source.Patches
             if (character == null || character.IsDead)
                 return;
 
-            if (HapticManager.IsTurretFiring > 0)
+            if (HapticManager.ActiveTurretLaunchCount > 0)
                 return;
 
             if (__instance.CameraShake <= 0f || __instance.CameraShakeRange <= 0f)
@@ -42,7 +42,7 @@ namespace BarotraumabHaptics.Source.Patches
             intensity *= ConfigurationManager.ExplosionIntensity.Value;
 
             HapticManager.PlayEffect("explosion", intensity, 1f, angleX);
-            HapticManager.IsExplosionActive++;
+            HapticManager.ActiveExplosionCount++;
             __state = true;
 
 #if DEBUG
@@ -61,7 +61,7 @@ namespace BarotraumabHaptics.Source.Patches
         private static void Finalizer(bool __state)
         {
             if(__state)
-                HapticManager.IsExplosionActive--;
+                HapticManager.ActiveExplosionCount--;
         }
     }
 }

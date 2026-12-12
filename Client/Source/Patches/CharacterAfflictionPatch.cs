@@ -37,7 +37,7 @@ namespace BarotraumabHaptics.Source.Patches
 
                 _EletricShockCooldown.Restart();
 
-                float intensity = Math.Clamp(affliction.Strength / 60f, 0.2f, 1f);
+                float intensity = Math.Clamp(affliction.Strength / 60f, 0.1f, 1f);
                 intensity *= ConfigurationManager.ElectricShockIntensity.Value;
 
                 HapticManager.PlayEffect("electric_shock", intensity);

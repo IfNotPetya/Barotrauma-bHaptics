@@ -10,7 +10,7 @@ namespace BarotraumabHaptics.Source.Effects
             UNKNOWN = 0,
 
             TORSO,
-            WRAIST,
+            WAIST,
 
             RIGHT_HAND, RIGHT_FOREARM, RIGHT_ARM,
             LEFT_HAND, LEFT_FOREARM, LEFT_ARM,
@@ -49,7 +49,7 @@ namespace BarotraumabHaptics.Source.Effects
                 case LimbType.RightArm:
                     return DAMAGE_EVENT.RIGHT_ARM;
                 case LimbType.Waist:
-                    return DAMAGE_EVENT.WRAIST;
+                    return DAMAGE_EVENT.WAIST;
                 case LimbType.Torso:
                     return DAMAGE_EVENT.TORSO;
 

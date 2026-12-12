@@ -7,8 +7,8 @@ namespace BarotraumabHaptics.Source.Managers
     {
         public static bool CanPlayEffect => ConnectionManager.IsConnected;
 
-        public static int IsExplosionActive { get; set; }
-        public static int IsTurretFiring { get; set; }
+        public static int ActiveExplosionCount { get; set; }
+        public static int ActiveTurretLaunchCount { get; set; }
 
         public static int PlayEffect(string eventId, float intensity = 1f, float duration = 1f, float angleX = 0f, float offsetY = 0f)
         {

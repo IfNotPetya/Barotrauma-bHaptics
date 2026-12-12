@@ -58,9 +58,10 @@ namespace BarotraumabHaptics.Source.Managers
         {
             if (State == state)
                 return;
+            ConnectionState prevState = State;
             LuaCsLogger.LogMessage($"[bHaptics] Connection: {State} -> {state}");
             State = state;
-            StateChanged?.Invoke(State, state);
+            StateChanged?.Invoke(prevState, state);
         }
 
         public static void Dispose()

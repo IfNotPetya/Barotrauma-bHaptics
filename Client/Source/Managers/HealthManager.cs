@@ -74,6 +74,7 @@ namespace BarotraumabHaptics.Source.Managers
         public static void Reset()
         {
             _heartbeatTimer = 0;
+            CPRCountdown = 0;
         }
     }
 }
