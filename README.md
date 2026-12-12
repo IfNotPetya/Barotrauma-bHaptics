@@ -1,5 +1,13 @@
 # Barotrauma bHaptics
 
+[![Release](https://img.shields.io/github/v/release/IfNotPetya/Barotrauma-bHaptics?include_prereleases&sort=date)](https://github.com/IfNotPetya/Barotrauma-bHaptics/releases)
+![Status](https://img.shields.io/badge/status-alpha-yellow)
+![Platform](https://img.shields.io/badge/platform-Windows-0078D4)
+![.NET](https://img.shields.io/badge/.NET-8.0-512BD4)
+[![License](https://img.shields.io/badge/license-PolyForm%20Noncommercial-blue)](LICENSE.md)
+[![Steam Workshop](https://img.shields.io/badge/Steam%20Workshop-Available-1b2838?logo=steam)](https://steamcommunity.com/sharedfiles/filedetails/?id=3854764596)
+![bHaptics](https://img.shields.io/badge/bHaptics-Supported-orange)
+
 A client-side mod that adds bHaptics support to Barotrauma.
 
 I originally started this project because I wanted to use my own bHaptics devices while playing Barotrauma. Since there was no existing integration that I could find, I decided to make one myself.
