@@ -1,0 +1,85 @@
+name: Bug Report
+description: Report a bug or unexpected behavior.
+title: "[BUG] "
+labels: ["bug"]
+
+body:
+  - type: input
+    id: mod-version
+    attributes:
+      label: Mod Version
+      placeholder: v0.1.0-alpha.4
+    validations:
+      required: true
+
+  - type: input
+    id: game-version
+    attributes:
+      label: Barotrauma Version
+      placeholder: 1.15.38.1
+    validations:
+      required: true
+
+  - type: dropdown
+    id: devices
+    attributes:
+      label: bHaptics Devices
+      multiple: true
+      options:
+        - TactSuit Air
+        - TactSuit Pro
+        - TactSuit X16
+        - TactSuit X40
+        - TactSleeves
+        - Other
+    validations:
+      required: true
+
+  - type: dropdown
+    id: game-mode
+    attributes:
+      label: Game Mode
+      options:
+        - Singleplayer
+        - Multiplayer
+        - Both
+    validations:
+      required: true
+
+  - type: textarea
+    id: description
+    attributes:
+      label: Bug Description
+      description: Describe the issue.
+    validations:
+      required: true
+
+  - type: textarea
+    id: reproduction
+    attributes:
+      label: Steps to Reproduce
+      placeholder: |
+        1. Start the game
+        2. ...
+    validations:
+      required: true
+
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected Behavior
+    validations:
+      required: true
+
+  - type: textarea
+    id: logs
+    attributes:
+      label: Relevant Logs
+      description: Remove any sensitive information before posting.
+      render: shell
+
+  - type: textarea
+    id: additional
+    attributes:
+      label: Additional Information
+      description: Other mods, screenshots or additional details.

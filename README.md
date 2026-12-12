@@ -102,7 +102,7 @@ This is a project I work on in my free time, so updates may not always be regula
 
 ## License
 
-Barotrauma bHaptics is licensed under the [PolyForm Noncommercial License 1.0.0](LICENSE).
+Barotrauma bHaptics is licensed under the [PolyForm Noncommercial License 1.0.0](LICENSE.md).
 
 You are free to use, modify and redistribute this mod for non-commercial purposes under the terms of the license.
 
