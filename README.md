@@ -74,6 +74,12 @@ The mod is entirely client-side and does not require the server or other players
 
 Basic multiplayer functionality has already been tested. However, since the mod is still in early development, some effects may behave differently in multiplayer.
 
+## Troubleshooting
+
+If you experience installation, connection or haptic feedback issues, please refer to the [Troubleshooting Guide](TROUBLESHOOTING.md).
+
+If your issue persists, feel free to open a bug report on GitHub.
+
 ## Development status
 
 This project is currently in alpha.
