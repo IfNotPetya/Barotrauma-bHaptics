@@ -46,5 +46,9 @@
 		<!-- CPR -->
 		<Setting Name="CPREnabled" Type="bool" Value="true" />
 		<Setting Name="CPRIntensity" Type="rangeFloat" Value="1.0" Min="0.0" Max="1.0" Steps="21" />
+	
+		<!-- Tools -->
+		<Setting Name="ToolFeedbackEnabled" Type="bool" Value="true" />
+		<Setting Name="ToolFeedbackIntensity" Type="rangeFloat" Value="1.0" Min="0.0" Max="1.0" Steps="21" />
     </Settings>
 </Configuration>

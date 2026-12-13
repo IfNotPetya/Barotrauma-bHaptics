@@ -132,4 +132,14 @@
 	<Barotrauma_x0020_bHaptics.CPRIntensity.DisplayName>Intensity</Barotrauma_x0020_bHaptics.CPRIntensity.DisplayName>
 	<Barotrauma_x0020_bHaptics.CPRIntensity.DisplayCategory>10 - CPR</Barotrauma_x0020_bHaptics.CPRIntensity.DisplayCategory>
 	<Barotrauma_x0020_bHaptics.CPRIntensity.Tooltip>Intensity multiplier for cpr-related haptic effects.</Barotrauma_x0020_bHaptics.CPRIntensity.Tooltip>
+	
+	<!-- 11 - ToolsFeedback -->
+	<Barotrauma_x0020_bHaptics.ToolFeedbackEnabled.DisplayName>Enabled</Barotrauma_x0020_bHaptics.ToolFeedbackEnabled.DisplayName>
+	<Barotrauma_x0020_bHaptics.ToolFeedbackEnabled.DisplayCategory>11 - Tool Feedback</Barotrauma_x0020_bHaptics.ToolFeedbackEnabled.DisplayCategory>
+	<Barotrauma_x0020_bHaptics.ToolFeedbackEnabled.Tooltip>Enable haptic feedback when your character is using tools.</Barotrauma_x0020_bHaptics.ToolFeedbackEnabled.Tooltip>
+
+	<Barotrauma_x0020_bHaptics.ToolFeedbackIntensity.DisplayName>Intensity</Barotrauma_x0020_bHaptics.ToolFeedbackIntensity.DisplayName>
+	<Barotrauma_x0020_bHaptics.ToolFeedbackIntensity.DisplayCategory>11 - Tool Feedback</Barotrauma_x0020_bHaptics.ToolFeedbackIntensity.DisplayCategory>
+	<Barotrauma_x0020_bHaptics.ToolFeedbackIntensity.Tooltip>Intensity multiplier for tools-related haptic effects.</Barotrauma_x0020_bHaptics.ToolFeedbackIntensity.Tooltip>
+
 </infotexts>

@@ -49,6 +49,9 @@ namespace BarotraumabHaptics.Source.Managers
         public static ISettingBase<bool> CPREnabled { get; private set; } = null!;
         public static ISettingRangeBase<float> CPRIntensity { get; private set; } = null!;
 
+        public static ISettingBase<bool> ToolFeedbackEnabled { get; private set; } = null!;
+        public static ISettingRangeBase<float> ToolFeedbackIntensity { get; private set; } = null!;
+
         public static bool IsInitialized { get; private set; }
 
         public static bool Initialize(IConfigService service, ContentPackage package)
@@ -99,6 +102,11 @@ namespace BarotraumabHaptics.Source.Managers
 
                 CPREnabled = GetSetting<ISettingBase<bool>>(service, package, nameof(CPREnabled));
                 CPRIntensity = GetSetting<ISettingRangeBase<float>>(service, package, nameof(CPRIntensity));
+
+                ToolFeedbackEnabled = GetSetting<ISettingBase<bool>>(service, package, nameof(ToolFeedbackEnabled));
+                ToolFeedbackIntensity = GetSetting<ISettingRangeBase<float>>(service, package, nameof(ToolFeedbackIntensity));
+
+                
 
                 IsInitialized = true;
 

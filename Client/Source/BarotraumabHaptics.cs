@@ -2,6 +2,7 @@
 using Barotrauma.LuaCs;
 using Barotrauma.LuaCs.Events;
 using BarotraumabHaptics.Source.Managers;
+using FarseerPhysics.Common.PolygonManipulation;
 using HarmonyLib;
 using System.Diagnostics;
 using System.Reflection;
@@ -97,6 +98,7 @@ namespace BarotraumabHaptics
 
             ConnectionManager.Refresh();
             DeviceManager.Refresh();
+            HapticManager.Refresh();
         }
 
         public void Dispose()
