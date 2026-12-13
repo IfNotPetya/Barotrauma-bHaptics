@@ -144,7 +144,7 @@ namespace BarotraumabHaptics
 
         private void OnConnectionStateChanged(ConnectionManager.ConnectionState prevState, ConnectionManager.ConnectionState newState)
         {
-            if (newState == ConnectionManager.ConnectionState.Connected && ConfigurationManager.Configuration.generalSettings.StartupEnabled)
+            if (newState == ConnectionManager.ConnectionState.Connected && ConfigurationManager.Configuration.General.StartupEnabled)
                 HapticManager.PlayEffect("game_start");
         }
     }
