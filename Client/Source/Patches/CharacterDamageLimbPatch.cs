@@ -42,7 +42,6 @@ namespace BarotraumabHaptics.Source.Patches
 
 #if DEBUG
             BarotraumabHaptics.DebugConsole.NewMessage(
-                $"[bHaptics] " +
                 $"Damage_Event: {damageEvent} | " +
                 $"Limb: {hitLimb.type} | " +
                 $"Damage: {__result.Damage:F2} | " +

@@ -43,7 +43,7 @@ namespace BarotraumabHaptics.Source.Patches
             HapticManager.PlayEffect(eventId, ConfigurationManager.Configuration.Combat.MeleeRecoil.Intensity);
 
 #if DEBUG
-            BarotraumabHaptics.DebugConsole.NewMessage($"[bHaptics] Melee Swing: {weapon.Prefab.Identifier} | Left: {isLeftHand} | Right: {isRightHand}", Color.Purple);
+            BarotraumabHaptics.DebugConsole.NewMessage($"Melee Swing: {weapon.Prefab.Identifier} | Left: {isLeftHand} | Right: {isRightHand}", Color.Purple);
 #endif
         }
     }

@@ -51,7 +51,7 @@ namespace BarotraumabHaptics.Source.Managers
             catch (Exception e)
             {
                 SetState(ConnectionState.Disconnected);
-                BarotraumabHaptics.DebugConsole.NewMessage($"[bHaptics] Connection check failed: {e.Message}", Color.Red);
+                BarotraumabHaptics.DebugConsole.NewMessage($"Connection check failed: {e.Message}", Color.Red);
             }
         }
 
@@ -60,7 +60,7 @@ namespace BarotraumabHaptics.Source.Managers
             if (State == state)
                 return;
             ConnectionState prevState = State;
-            BarotraumabHaptics.DebugConsole.NewMessage($"[bHaptics] Connection: {State} -> {state}", Color.Blue);
+            BarotraumabHaptics.DebugConsole.NewMessage($"Connection: {State} -> {state}", Color.Blue);
             State = state;
             StateChanged?.Invoke(prevState, state);
         }
@@ -73,7 +73,7 @@ namespace BarotraumabHaptics.Source.Managers
             }
             catch (Exception ex)
             {
-                BarotraumabHaptics.DebugConsole.NewMessage($"[bHaptics] Failed to shutdown bHaptics SDK2! Error: {ex.ToString()}", Color.Red);
+                BarotraumabHaptics.DebugConsole.NewMessage($"Failed to shutdown bHaptics SDK2! Error: {ex.ToString()}", Color.Red);
             }
             finally
             {

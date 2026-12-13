@@ -37,13 +37,13 @@ namespace BarotraumabHaptics.Source.Managers
 
                 IsInitialized = true;
 
-                BarotraumabHaptics.DebugConsole.NewMessage("[bHaptics] Configuration initialized.", Color.Green);
+                BarotraumabHaptics.DebugConsole.NewMessage("Configuration initialized.", Color.Green);
 
                 return true;
             }
             catch (Exception ex)
             {
-                BarotraumabHaptics.DebugConsole.NewMessage($"[bHaptics] Configuration error: {ex.Message}", Color.Red);
+                BarotraumabHaptics.DebugConsole.NewMessage($"Configuration error: {ex.Message}", Color.Red);
 
                 return false;
             }
@@ -60,7 +60,7 @@ namespace BarotraumabHaptics.Source.Managers
             }
             catch (Exception ex)
             {
-                BarotraumabHaptics.DebugConsole.NewMessage($"[bHaptics] Failed to save configurations. Error: {ex.ToString()}", Color.Red);
+                BarotraumabHaptics.DebugConsole.NewMessage($"Failed to save configurations. Error: {ex.ToString()}", Color.Red);
                 return false;
             }
 
@@ -74,7 +74,7 @@ namespace BarotraumabHaptics.Source.Managers
             }
             catch(Exception ex)
             {
-                BarotraumabHaptics.DebugConsole.NewMessage($"[bHaptics] Failed to replace configuration files! Error: {ex.ToString()}", Color.Red);
+                BarotraumabHaptics.DebugConsole.NewMessage($"Failed to replace configuration files! Error: {ex.ToString()}", Color.Red);
                 return false;
             }
         }
@@ -87,7 +87,7 @@ namespace BarotraumabHaptics.Source.Managers
                 ModConfiguration? loadedConfiguration = JsonSerializer.Deserialize<ModConfiguration>(fileContents);
                 if (loadedConfiguration == null)
                 {
-                    BarotraumabHaptics.DebugConsole.NewMessage("[bHaptics] Failed to load configuration file! configuration content was null!", Color.Red);
+                    BarotraumabHaptics.DebugConsole.NewMessage("Failed to load configuration file! configuration content was null!", Color.Red);
                     return false;
                 }
                 Configuration = loadedConfiguration;
@@ -95,7 +95,7 @@ namespace BarotraumabHaptics.Source.Managers
             }
             catch (Exception ex)
             {
-                BarotraumabHaptics.DebugConsole.NewMessage($"[bHaptics] Failed to load configurations. Error: {ex.ToString()}", Color.Red);
+                BarotraumabHaptics.DebugConsole.NewMessage($"Failed to load configurations. Error: {ex.ToString()}", Color.Red);
                 return false;
             }
         }
@@ -106,7 +106,7 @@ namespace BarotraumabHaptics.Source.Managers
             Configuration = new ModConfiguration();
             if (!Save())
             {
-                BarotraumabHaptics.DebugConsole.NewMessage("[bHaptics] Failed to reset configuration to its default values. Loading prevoius configuration values.", Color.Red);
+                BarotraumabHaptics.DebugConsole.NewMessage("Failed to reset configuration to its default values. Loading prevoius configuration values.", Color.Red);
                 Configuration = oldConfiguration;
                 return false;
             }
@@ -119,7 +119,7 @@ namespace BarotraumabHaptics.Source.Managers
                 return;
 
             if (!Save())
-                BarotraumabHaptics.DebugConsole.NewMessage("[bHaptics] Failed to save configuration file!", Color.Red);
+                BarotraumabHaptics.DebugConsole.NewMessage("Failed to save configuration file!", Color.Red);
             IsInitialized = false;
         }
     }

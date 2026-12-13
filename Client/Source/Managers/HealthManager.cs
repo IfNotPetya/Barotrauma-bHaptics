@@ -58,7 +58,7 @@ namespace BarotraumabHaptics.Source.Managers
 
 #if DEBUG
             BarotraumabHaptics.DebugConsole.NewMessage(
-                $"[bHaptics] Heartbeat | " +
+                $"Heartbeat | " +
                 $"Health: {health:P0} | " +
                 $"Oxygen: {oxygen:F1}% | " +
                 $"Stress: {stress:F2} | " +

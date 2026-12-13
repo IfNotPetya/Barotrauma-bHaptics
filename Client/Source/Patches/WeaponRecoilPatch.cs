@@ -33,9 +33,8 @@ namespace BarotraumabHaptics.Source.Patches
             string eventId = $"recoil_{weaponType.ToString().ToLowerInvariant()}_{hand}";
             if(weaponType != WeaponsManager.RangedWeaponType.Unknown)
                 HapticManager.PlayEffect(eventId, ConfigurationManager.Configuration.Combat.RangedRecoil.Intensity);
-
 #if DEBUG
-            BarotraumabHaptics.DebugConsole.NewMessage($"[bHaptics] Weapon: {weapon.Prefab.Identifier} | Left: {isLeftHand} | Right: {isRightHand}", Color.Purple);
+            BarotraumabHaptics.DebugConsole.NewMessage($"Weapon: {weapon.Prefab.Identifier} | Left: {isLeftHand} | Right: {isRightHand}", Color.Purple);
 #endif
         }
     }

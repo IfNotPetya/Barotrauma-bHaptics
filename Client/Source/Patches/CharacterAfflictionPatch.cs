@@ -45,7 +45,7 @@ namespace BarotraumabHaptics.Source.Patches
 
 #if DEBUG
                 BarotraumabHaptics.DebugConsole.NewMessage(
-                    $"[bHaptics] Electric Shock | " +
+                    $"Electric Shock | " +
                     $"Strength: {affliction.Strength:F2} | " +
                     $"Intensity: {intensity:P0}", Color.Purple
                 );

@@ -15,12 +15,12 @@ namespace BarotraumabHaptics.Source.Patches
             if (!ConfigurationManager.Configuration.Combat.Explosion.Enabled)
                 return;
 
+            if (!__instance.Attack.Afflictions.Any())
+                return;
+
             Character character = Character.Controlled;
 
             if (character == null || character.IsDead)
-                return;
-
-            if (HapticManager.ActiveTurretLaunchCount > 0)
                 return;
 
             if (__instance.CameraShake <= 0f || __instance.CameraShakeRange <= 0f)
@@ -47,7 +47,9 @@ namespace BarotraumabHaptics.Source.Patches
 
 #if DEBUG
             BarotraumabHaptics.DebugConsole.NewMessage(
-                $"[bHaptics] Explosion | " +
+                $"Explosion | " +
+                $"Attack Force: {__instance.Attack.Force} | " +
+                $"Attack Range: {__instance.Attack.Range} | " +
                 $"Distance: {distance:F2} | " +
                 $"Radius: {radius:F2} | " +
                 $"Intensity: {intensity:P0} | " +

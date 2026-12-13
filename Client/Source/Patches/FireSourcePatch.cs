@@ -42,7 +42,7 @@ namespace BarotraumabHaptics.Source.Patches
 
 #if DEBUG
             BarotraumabHaptics.DebugConsole.NewMessage(
-                $"[bHaptics] Fire | " +
+                $"Fire | " +
                 $"Size: {__instance.Size.X:F2} | " +
                 $"Intensity: {intensity:P0}"
             , Color.Purple);

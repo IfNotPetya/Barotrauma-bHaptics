@@ -26,14 +26,14 @@ namespace BarotraumabHaptics
         {
             if (!ConfigurationManager.Initialize())
             {
-                DebugConsole.NewMessage($"[bHaptics] Failed to initialize configuration.", Color.Red);
+                DebugConsole.NewMessage($"Failed to initialize configuration.", Color.Red);
                 return;
             }
 
             var key = Assembly.GetExecutingAssembly().GetCustomAttributes<AssemblyMetadataAttribute>().FirstOrDefault(a => a.Key == "BhapticsApiKey")?.Value;
             if (string.IsNullOrEmpty(key))
             {
-                DebugConsole.NewMessage("[bHaptics] Unable to load apiKey!", Color.Red);
+                DebugConsole.NewMessage("Unable to load apiKey!", Color.Red);
                 return;
             }
 
@@ -41,7 +41,7 @@ namespace BarotraumabHaptics
 
             if(!BhapticsSDK2Wrapper.registryAndInit(key, bHaptics_applicationKey, "Barotrauma"))
             {
-                DebugConsole.NewMessage("[bHaptics] Failed to initialize bHaptics SDK2!", Color.Red);
+                DebugConsole.NewMessage("Failed to initialize bHaptics SDK2!", Color.Red);
                 return;
             }
             _sdkInitialized = true;
@@ -53,7 +53,7 @@ namespace BarotraumabHaptics
             }
             catch (Exception ex)
             {
-                DebugConsole.NewMessage($"[bHaptics] Failed to apply Harmony patches! Error: {ex.ToString()}", Color.Red);
+                DebugConsole.NewMessage($"Failed to apply Harmony patches! Error: {ex.ToString()}", Color.Red);
                 Dispose();
                 return;
             }
@@ -65,7 +65,7 @@ namespace BarotraumabHaptics
 
             hookService.RegisterHook<PluginOnPostUpdateDelegate>(OnUpdate);
 
-            DebugConsole.NewMessage("[bHaptics] Barotrauma bHaptics Integration loaded successfully", Color.Green);
+            DebugConsole.NewMessage("Barotrauma bHaptics Integration loaded successfully", Color.Green);
         }
 
         public IntPtr ResolveNativeLibrary(string libraryName, Assembly assembly, DllImportSearchPath? searchPath)
@@ -113,7 +113,7 @@ namespace BarotraumabHaptics
             }
             catch (Exception ex)
             {
-                DebugConsole.NewMessage($"[bHaptics] Failed to remove Harmony patches! Error: {ex.ToString()}", Color.Red);
+                DebugConsole.NewMessage($"Failed to remove Harmony patches! Error: {ex.ToString()}", Color.Red);
             } 
             finally
             {

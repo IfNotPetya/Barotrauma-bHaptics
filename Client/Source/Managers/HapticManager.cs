@@ -9,7 +9,6 @@ namespace BarotraumabHaptics.Source.Managers
         public static bool CanPlayEffect => ConnectionManager.IsConnected;
 
         public static int ActiveExplosionCount { get; set; }
-        public static int ActiveTurretLaunchCount { get; set; }
 
         public static int PlayEffect(string eventId, float intensity = 1f, float duration = 1f, float angleX = 0f, float offsetY = 0f)
         {
@@ -27,7 +26,7 @@ namespace BarotraumabHaptics.Source.Managers
             }
             catch(Exception e)
             {
-                BarotraumabHaptics.DebugConsole.NewMessage($"[bHaptics] Playback failed: {e.Message}", Color.Red);
+                BarotraumabHaptics.DebugConsole.NewMessage($"Playback failed: {e.Message}", Color.Red);
                 return -1;
             }
         }
@@ -35,7 +34,6 @@ namespace BarotraumabHaptics.Source.Managers
         public static void Reset()
         {
             ActiveExplosionCount = 0;
-            ActiveTurretLaunchCount = 0;
         }
     }
 }

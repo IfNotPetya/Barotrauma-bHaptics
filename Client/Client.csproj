@@ -33,9 +33,16 @@
     <ItemGroup>
         <Reference Include="tact-csharp2">
             <HintPath>..\Assets\Dependencies\tact-csharp2.dll</HintPath>
-            <Private>false</Private>
+            <Private>true</Private>
         </Reference>
     </ItemGroup>
+	
+	<ItemGroup>
+		<None Include="..\Assets\Dependencies\bhaptics_library.dll">
+			<Link>bhaptics_library.dll</Link>
+			<CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+		</None>
+	</ItemGroup>
 
   <ItemGroup>
     <Folder Include="Source\" />
@@ -79,6 +86,8 @@
       <FilesToCopy Include="$(TargetDir)$(TargetName).dll" />
       <FilesToCopy Include="$(TargetDir)$(TargetName).deps.json" />
       <FilesToCopy Include="$(TargetDir)$(TargetName).pdb" />
+	  <FilesToCopy Include="$(TargetDir)tact-csharp2.dll" />
+	  <FilesToCopy Include="$(TargetDir)bhaptics_library.dll" />
     </ItemGroup>
 
     <Copy SourceFiles="@(FilesToCopy)" DestinationFolder="$(ModDeployDir)\$(ModName)\$(PlatformName)\$(BuildTarget)" />

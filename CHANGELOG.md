@@ -24,15 +24,21 @@ All notable changes to Barotrauma bHaptics will be documented here.
 - Reworked assembly references and dependency deployment.
 - Improved plugin initialization and disposal handling.
 - Updated README and troubleshooting documentation to reflect the new plugin architecture.
+- Reworked explosion detection using affliction-based filtering.
+- Updated bHaptics SDK dependency deployment to place required libraries alongside the main plugin assembly.
+- Simplified debug console output by removing redundant logging prefixes.
 
 ### Fixed
 - Incorrect damage intensity calculation caused by additive instead of multiplicative intensity scaling.
+- Unintended explosion feedback when firing handheld weapons and submarine turrets.
+- Repeated plugin approval prompts when launching Barotrauma.
 
 ### Removed
 - LuaCs dependency.
 - Legacy LuaCs plugin interfaces and event subscriptions.
 - Legacy XML configuration definitions.
 - Legacy ModConfig.xml and related build configuration.
+- Obsolete TurretLaunchPatch and associated explosion suppression logic.
 
 ### Breaking Changes
 - Existing LuaCs configuration values are no longer used and will not be automatically migrated.
