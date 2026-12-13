@@ -1,7 +1,7 @@
 # Barotrauma bHaptics
 
 [![Release](https://img.shields.io/github/v/release/IfNotPetya/Barotrauma-bHaptics?include_prereleases&sort=date)](https://github.com/IfNotPetya/Barotrauma-bHaptics/releases)
-![Status](https://img.shields.io/badge/status-alpha-yellow)
+![Status](https://img.shields.io/badge/status-stable-brightgreen)
 ![Platform](https://img.shields.io/badge/platform-Windows-0078D4)
 ![.NET](https://img.shields.io/badge/.NET-8.0-512BD4)
 [![License](https://img.shields.io/badge/license-PolyForm%20Noncommercial-blue)](LICENSE.md)
