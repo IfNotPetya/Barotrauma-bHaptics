@@ -11,9 +11,6 @@ namespace BarotraumabHaptics
 {
     public partial class BarotraumabHaptics : IAssemblyPlugin, IEventUpdate
     {
-        public IConfigService ConfigService { get; set; } = null!;
-        public IPluginManagementService PluginService { get; set; } = null!;
-
         private Harmony? harmony;
         private Stopwatch? _connectionTimer;
 
@@ -24,15 +21,9 @@ namespace BarotraumabHaptics
 
         public void Initialize()
         {
-            if(!PluginService.TryGetPackageForPlugin<BarotraumabHaptics>(out var package))
+            if (!ConfigurationManager.Initialize())
             {
-                LuaCsLogger.LogError($"[bHaptics] Failed to find content package.");
-                return;
-            }
-
-            if (!ConfigurationManager.Initialize(ConfigService, package))
-            {
-                LuaCsLogger.LogError($"[bHaptics] Failed to initialize configuration package.");
+                LuaCsLogger.LogError($"[bHaptics] Failed to initialize configuration.");
                 return;
             }
 
@@ -85,7 +76,7 @@ namespace BarotraumabHaptics
 
         public void OnUpdate(double deltaTime)
         {
-            if (!_sdkInitialized || !_eventsSubscribed)
+            if (!_sdkInitialized || !_eventsSubscribed || !ConfigurationManager.IsInitialized || !ConfigurationManager.Configuration.General.Enabled)
                 return;
 
             HealthManager.Update(deltaTime);
@@ -146,14 +137,14 @@ namespace BarotraumabHaptics
                 _sdkInitialized = false;
             }
 
-            ConfigurationManager.Reset();
+            ConfigurationManager.Dispose();
             HealthManager.Reset();
             HapticManager.Reset();
         }
 
         private void OnConnectionStateChanged(ConnectionManager.ConnectionState prevState, ConnectionManager.ConnectionState newState)
         {
-            if (newState == ConnectionManager.ConnectionState.Connected && ConfigurationManager.StartupEnabled.Value)
+            if (newState == ConnectionManager.ConnectionState.Connected && ConfigurationManager.Configuration.generalSettings.StartupEnabled)
                 HapticManager.PlayEffect("game_start");
         }
     }

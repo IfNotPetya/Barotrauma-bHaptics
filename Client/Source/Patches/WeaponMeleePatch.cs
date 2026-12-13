@@ -17,7 +17,7 @@ namespace BarotraumabHaptics.Source.Patches
         [HarmonyPostfix]
         private static void Postfix(MeleeWeapon __instance, Character character, bool ___hitting, bool __state)
         {
-            if (!ConfigurationManager.MeleeRecoilEnabled.Value)
+            if (!ConfigurationManager.Configuration.Combat.MeleeRecoil.Enabled)
                 return;
 
             if (__state || !___hitting)
@@ -39,7 +39,7 @@ namespace BarotraumabHaptics.Source.Patches
                 return;
 
             string eventId = $"recoil_melee_{weaponType.ToString().ToLowerInvariant()}_{hand}";
-            HapticManager.PlayEffect(eventId, ConfigurationManager.MeleeRecoilIntensity.Value);
+            HapticManager.PlayEffect(eventId, ConfigurationManager.Configuration.Combat.MeleeRecoil.Intensity);
 
 #if DEBUG
             LuaCsLogger.LogMessage($"[bHaptics] Melee Swing: {weapon.Prefab.Identifier} | Left: {isLeftHand} | Right: {isRightHand}");

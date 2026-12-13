@@ -16,12 +16,12 @@ namespace BarotraumabHaptics.Source.Patches
         [HarmonyPostfix]
         private static void Postfix(Character __instance, bool __state)
         {
-            if (!ConfigurationManager.IsInitialized || !ConfigurationManager.DeathHeartbeatEnabled.Value)
+            if (!ConfigurationManager.IsInitialized || !ConfigurationManager.Configuration.Health.DeathHeartbeat.Enabled)
                 return;
 
             if (!__state || !__instance.IsDead)
                 return;
-            HapticManager.PlayEffect("death_heartbeat", ConfigurationManager.DeathHeartbeatIntensity.Value);
+            HapticManager.PlayEffect("death_heartbeat", ConfigurationManager.Configuration.Health.DeathHeartbeat.Intensity);
             HealthManager.Reset();
         }
     }

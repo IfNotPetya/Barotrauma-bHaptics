@@ -2,6 +2,4 @@
 <ModConfig>
 	<Assembly File="%ModDir%/Dependencies/tact-csharp2.dll" Target="Client" IsScript="false" Platform="Windows" LoadPriority="-100" />
     <Assembly File="%ModDir%/bin/Client/Windows/BarotraumabHaptics.dll" Target="Client" Platform="Windows"/>
-    
-    <Config File="%ModDir%/Config/SettingsClient.xml" Target="Client" />
 </ModConfig>

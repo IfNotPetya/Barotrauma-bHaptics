@@ -1,104 +1,41 @@
 ﻿using Barotrauma;
 using Barotrauma.LuaCs;
 using Barotrauma.LuaCs.Data;
+using BarotraumabHaptics.Source.Configuration;
+using System.Text.Json;
 
 namespace BarotraumabHaptics.Source.Managers
 {
     public static class ConfigurationManager
     {
-        // General
-        public static ISettingBase<bool> Enabled { get; private set; } = null!;
-        public static ISettingRangeBase<float> GlobalIntensity { get; private set; } = null!;
-        public static ISettingBase<bool> StartupEnabled { get; private set; } = null!;
 
-        // Damage
-        public static ISettingBase<bool> DamageEnabled { get; private set; } = null!;
-        public static ISettingRangeBase<float> DamageIntensity { get; private set; } = null!;
-        public static ISettingRangeBase<float> MinimumDamage { get; private set; } = null!;
-        public static ISettingRangeBase<float> MaximumIntensityDamage { get; private set; } = null!;
+        private static readonly string configPath = Path.Combine("Data", "Mods", "Barotrauma bHaptics");
+        private static readonly string configFile = Path.Combine(configPath, "config.json");
+        private static readonly string configFileTmp = Path.Combine(configPath, "config.json.tmp");
+        private static readonly string configFileBackup = Path.Combine(configPath, "config.json.backup");
 
-        // Combat
-        public static ISettingBase<bool> RangedRecoilEnabled { get; private set; } = null!;
-        public static ISettingRangeBase<float> RangedRecoilIntensity { get; private set; } = null!;
-
-        public static ISettingBase<bool> MeleeRecoilEnabled { get; private set; } = null!;
-        public static ISettingRangeBase<float> MeleeRecoilIntensity { get; private set; } = null!;
-
-        public static ISettingBase<bool> ExplosionEnabled { get; private set; } = null!;
-        public static ISettingRangeBase<float> ExplosionIntensity { get; private set; } = null!;
-
-        // Health
-        public static ISettingBase<bool> HeartbeatEnabled { get; private set; } = null!;
-        public static ISettingRangeBase<float> HeartbeatIntensity { get; private set; } = null!;
-
-        public static ISettingRangeBase<float> HealthThreshold { get; private set; } = null!;
-        public static ISettingRangeBase<float> OxygenThreshold { get; private set; } = null!;
-
-        public static ISettingRangeBase<int> MinimumBPM { get; private set; } = null!;
-        public static ISettingRangeBase<int> MaximumBPM { get; private set; } = null!;
-
-        public static ISettingBase<bool> DeathHeartbeatEnabled { get; private set; } = null!;
-        public static ISettingRangeBase<float> DeathHeartbeatIntensity { get; private set; } = null!;
-
-        public static ISettingBase<bool> ElectricShockEnabled { get; private set; } = null!;
-        public static ISettingRangeBase<float> ElectricShockIntensity { get; private set; } = null!;
-
-        public static ISettingBase<bool> FireEnabled { get; private set; } = null!;
-        public static ISettingRangeBase<float> FireIntensity { get; private set; } = null!;
-
-        public static ISettingBase<bool> CPREnabled { get; private set; } = null!;
-        public static ISettingRangeBase<float> CPRIntensity { get; private set; } = null!;
+        public static ModConfiguration Configuration { get; private set; } = null!;
 
         public static bool IsInitialized { get; private set; }
 
-        public static bool Initialize(IConfigService service, ContentPackage package)
+        public static bool Initialize()
         {
             IsInitialized = false;
 
             try 
             {
-                // General
-                Enabled = GetSetting<ISettingBase<bool>>(service, package, nameof(Enabled));
-                GlobalIntensity = GetSetting<ISettingRangeBase<float>>(service, package, nameof(GlobalIntensity));
-                StartupEnabled = GetSetting<ISettingBase<bool>>(service, package, nameof(StartupEnabled));
+                if (!Directory.Exists(configPath))
+                    Directory.CreateDirectory(configPath);
 
-                // Damage
-                DamageEnabled = GetSetting<ISettingBase<bool>>(service, package, nameof(DamageEnabled));
-                DamageIntensity = GetSetting<ISettingRangeBase<float>>(service, package, nameof(DamageIntensity));
-                MinimumDamage = GetSetting<ISettingRangeBase<float>>(service, package, nameof(MinimumDamage));
-                MaximumIntensityDamage = GetSetting<ISettingRangeBase<float>>(service, package, nameof(MaximumIntensityDamage));
-
-                // Combat
-                RangedRecoilEnabled = GetSetting<ISettingBase<bool>>(service, package, nameof(RangedRecoilEnabled));
-                RangedRecoilIntensity = GetSetting<ISettingRangeBase<float>>(service, package, nameof(RangedRecoilIntensity));
-
-                MeleeRecoilEnabled = GetSetting<ISettingBase<bool>>(service, package, nameof(MeleeRecoilEnabled));
-                MeleeRecoilIntensity = GetSetting<ISettingRangeBase<float>>(service, package, nameof(MeleeRecoilIntensity));
-
-                ExplosionEnabled = GetSetting<ISettingBase<bool>>(service, package, nameof(ExplosionEnabled));
-                ExplosionIntensity = GetSetting<ISettingRangeBase<float>>(service, package, nameof(ExplosionIntensity));
-
-                // Health
-                HeartbeatEnabled = GetSetting<ISettingBase<bool>>(service, package, nameof(HeartbeatEnabled));
-                HeartbeatIntensity = GetSetting<ISettingRangeBase<float>>(service, package, nameof(HeartbeatIntensity));
-
-                HealthThreshold = GetSetting<ISettingRangeBase<float>>(service, package, nameof(HealthThreshold));
-                OxygenThreshold = GetSetting<ISettingRangeBase<float>>(service, package, nameof(OxygenThreshold));
-
-                MinimumBPM = GetSetting<ISettingRangeBase<int>>(service, package, nameof(MinimumBPM));
-                MaximumBPM = GetSetting<ISettingRangeBase<int>>(service, package, nameof(MaximumBPM));
-
-                DeathHeartbeatEnabled = GetSetting<ISettingBase<bool>>(service, package, nameof(DeathHeartbeatEnabled));
-                DeathHeartbeatIntensity = GetSetting<ISettingRangeBase<float>>(service, package, nameof(DeathHeartbeatIntensity));
-
-                ElectricShockEnabled = GetSetting<ISettingBase<bool>>(service, package, nameof(ElectricShockEnabled));
-                ElectricShockIntensity = GetSetting<ISettingRangeBase<float>>(service, package, nameof(ElectricShockIntensity));
-
-                FireEnabled = GetSetting<ISettingBase<bool>>(service, package, nameof(FireEnabled));
-                FireIntensity = GetSetting<ISettingRangeBase<float>>(service, package, nameof(FireIntensity));
-
-                CPREnabled = GetSetting<ISettingBase<bool>>(service, package, nameof(CPREnabled));
-                CPRIntensity = GetSetting<ISettingRangeBase<float>>(service, package, nameof(CPRIntensity));
+                if (!File.Exists(configFile))
+                {
+                    Configuration = new ModConfiguration();
+                    if (!Save())
+                        return false;
+                }
+                else
+                    if (!Load())
+                        return false;
 
                 IsInitialized = true;
 
@@ -114,16 +51,77 @@ namespace BarotraumabHaptics.Source.Managers
             }
         }
 
-        private static T GetSetting<T>(IConfigService service, ContentPackage package, string name) where T : ISettingBase
+        public static bool Save()
         {
-            if (service.TryGetConfig<T>(package, name, out var setting))
-                return setting;
+            if (Configuration == null)
+                return false;
 
-            throw new InvalidOperationException($"Configuration setting '{name}' not found.");
+            try
+            {
+                File.WriteAllText(configFileTmp, JsonSerializer.Serialize(Configuration));
+            }
+            catch (Exception ex)
+            {
+                LuaCsLogger.LogError($"[bHaptics] Failed to save configurations. Error: {ex.ToString()}");
+                return false;
+            }
+
+            try
+            {
+                if (File.Exists(configFile))
+                    File.Replace(configFileTmp, configFile, configFileBackup);
+                else
+                    File.Move(configFileTmp, configFile);
+                return true;
+            }
+            catch(Exception ex)
+            {
+                LuaCsLogger.LogError($"[bHaptics] Failed to replace configuration files! Error: {ex.ToString()}");
+                return false;
+            }
         }
 
-        public static void Reset()
+        public static bool Load()
         {
+            try
+            {
+                string fileContents = File.ReadAllText(configFile);
+                ModConfiguration? loadedConfiguration = JsonSerializer.Deserialize<ModConfiguration>(fileContents);
+                if (loadedConfiguration == null)
+                {
+                    LuaCsLogger.LogError("[bHaptics] Failed to load configuration file! configuration content was null!");
+                    return false;
+                }
+                Configuration = loadedConfiguration;
+                return true;
+            }
+            catch (Exception ex)
+            {
+                LuaCsLogger.LogError($"[bHaptics] Failed to load configurations. Error: {ex.ToString()}");
+                return false;
+            }
+        }
+
+        public static bool ResetToDefaults()
+        {
+            ModConfiguration oldConfiguration = Configuration;
+            Configuration = new ModConfiguration();
+            if (!Save())
+            {
+                LuaCsLogger.LogError("[bHaptics] Failed to reset configuration to its default values. Loading prevoius configuration values.");
+                Configuration = oldConfiguration;
+                return false;
+            }
+            return true;
+        }
+
+        public static void Dispose()
+        {
+            if (!IsInitialized)
+                return;
+
+            if (!Save())
+                LuaCsLogger.LogError("[bHaptics] Failed to save configuration file!");
             IsInitialized = false;
         }
     }

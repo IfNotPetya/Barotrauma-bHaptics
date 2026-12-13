@@ -16,7 +16,7 @@ namespace BarotraumabHaptics.Source.Patches
         [HarmonyPostfix]
         public static void Postfix(Character ___character, float ___cprPumpTimer, float __state)
         {
-            if (!ConfigurationManager.IsInitialized || !ConfigurationManager.CPREnabled.Value)
+            if (!ConfigurationManager.Configuration.Health.CPR.Enabled)
                 return;
 
             if (__state <= ___cprPumpTimer)
@@ -39,12 +39,12 @@ namespace BarotraumabHaptics.Source.Patches
             if (localPlayer == patient)
             {
                 HealthManager.CPRCountdown = 1.2d;
-                HapticManager.PlayEffect("receive_cpr", ConfigurationManager.CPRIntensity.Value);
+                HapticManager.PlayEffect("receive_cpr", ConfigurationManager.Configuration.Health.CPR.Intensity);
             }
 
             // CPR on a other Person!
             if (localPlayer == rescuer)
-                HapticManager.PlayEffect("perform_cpr", ConfigurationManager.CPRIntensity.Value);
+                HapticManager.PlayEffect("perform_cpr", ConfigurationManager.Configuration.Health.CPR.Intensity);
 
 #if DEBUG
             LuaCsLogger.Log(

@@ -12,7 +12,7 @@ namespace BarotraumabHaptics.Source.Patches
         private static void Prefix(Explosion __instance, Vector2 worldPosition, out bool __state)
         {
             __state = false;
-            if (!ConfigurationManager.ExplosionEnabled.Value)
+            if (!ConfigurationManager.Configuration.Combat.Explosion.Enabled)
                 return;
 
             Character character = Character.Controlled;
@@ -39,7 +39,7 @@ namespace BarotraumabHaptics.Source.Patches
             float facingX = relativePosition.X * character.AnimController.Dir;
             float angleX = facingX < 0f ? 180f : 0f;
 
-            intensity *= ConfigurationManager.ExplosionIntensity.Value;
+            intensity *= ConfigurationManager.Configuration.Combat.Explosion.Intensity;
 
             HapticManager.PlayEffect("explosion", intensity, 1f, angleX);
             HapticManager.ActiveExplosionCount++;

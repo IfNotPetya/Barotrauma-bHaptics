@@ -12,7 +12,7 @@ namespace BarotraumabHaptics.Source.Managers
         {
             Character character = Character.Controlled;
 
-            if(!ConfigurationManager.IsInitialized || !ConfigurationManager.Enabled.Value || !ConfigurationManager.HeartbeatEnabled.Value)
+            if(!ConfigurationManager.Configuration.Health.Heartbeat.Enabled)
             {
                 Reset();
                 return;
@@ -34,8 +34,8 @@ namespace BarotraumabHaptics.Source.Managers
             float oxygen = Math.Clamp(character.Oxygen, 0f, 100f);
 
 
-            float healthStress = Math.Clamp(1f - health / ConfigurationManager.HealthThreshold.Value, 0f, 1f);
-            float oxygenStress = Math.Clamp(1f - oxygen / ConfigurationManager.OxygenThreshold.Value, 0f, 1f);
+            float healthStress = Math.Clamp(1f - health / ConfigurationManager.Configuration.Health.HealthThreshold, 0f, 1f);
+            float oxygenStress = Math.Clamp(1f - oxygen / ConfigurationManager.Configuration.Health.OxygenThreshold, 0f, 1f);
 
             float stress = MathF.Max(healthStress, oxygenStress);
             
@@ -45,8 +45,8 @@ namespace BarotraumabHaptics.Source.Managers
                 return;
             }
 
-            float bpm = ConfigurationManager.MinimumBPM.Value + (ConfigurationManager.MaximumBPM.Value - ConfigurationManager.MinimumBPM.Value) * stress;
-            float intensity = (0.6f + 0.4f * stress) * ConfigurationManager.HeartbeatIntensity.Value;
+            float bpm = ConfigurationManager.Configuration.Health.MinimumBPM + (ConfigurationManager.Configuration.Health.MaximumBPM - ConfigurationManager.Configuration.Health.MinimumBPM) * stress;
+            float intensity = (0.6f + 0.4f * stress) * ConfigurationManager.Configuration.Health.Heartbeat.Intensity;
             double interval = 60 / bpm;
             _heartbeatTimer -= deltaTime;
 

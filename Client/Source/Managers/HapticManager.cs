@@ -15,10 +15,10 @@ namespace BarotraumabHaptics.Source.Managers
             if (!CanPlayEffect)
                 return -1;
 
-            if (!ConfigurationManager.IsInitialized || !ConfigurationManager.Enabled.Value)
+            if (!ConfigurationManager.IsInitialized || !ConfigurationManager.Configuration.General.Enabled)
                 return -1;
 
-            intensity = Math.Clamp(intensity * ConfigurationManager.GlobalIntensity.Value, 0f, 1f);
+            intensity = Math.Clamp(intensity * ConfigurationManager.Configuration.General.GlobalIntensity, 0f, 1f);
              
             try
             {

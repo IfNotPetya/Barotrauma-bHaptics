@@ -13,7 +13,7 @@ namespace BarotraumabHaptics.Source.Patches
         [HarmonyPrefix]
         public static void Prefix(FireSource __instance)
         {
-            if (!ConfigurationManager.IsInitialized || !ConfigurationManager.FireEnabled.Value)
+            if (!ConfigurationManager.Configuration.Health.Fire.Enabled)
                 return;
 
             Character character = Character.Controlled;
@@ -36,7 +36,7 @@ namespace BarotraumabHaptics.Source.Patches
             _fireCooldown.Restart();
 
             float intensity = Math.Clamp(MathF.Sqrt(__instance.Size.X / 500f), 0.2f, 1f);
-            intensity *= ConfigurationManager.FireIntensity.Value;
+            intensity *= ConfigurationManager.Configuration.Health.Fire.Intensity;
             HapticManager.PlayEffect("fire", intensity);
 
 #if DEBUG

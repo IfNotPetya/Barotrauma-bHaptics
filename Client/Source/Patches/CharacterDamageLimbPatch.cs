@@ -13,7 +13,7 @@ namespace BarotraumabHaptics.Source.Patches
         [HarmonyPostfix]
         private static void Postfix(Character __instance, Vector2 worldPosition, Limb hitLimb, AttackResult __result)
         {
-            if (!ConfigurationManager.DamageEnabled.Value)
+            if (!ConfigurationManager.Configuration.Damage.Damage.Enabled)
                 return;
 
             if (Character.Controlled == null || __instance != Character.Controlled || hitLimb == null || __result.Damage <= 0)
@@ -22,7 +22,7 @@ namespace BarotraumabHaptics.Source.Patches
             if (HapticManager.ActiveExplosionCount > 0)
                 return;
 
-            if (__result.Damage < ConfigurationManager.MinimumDamage.Value)
+            if (__result.Damage < ConfigurationManager.Configuration.Damage.MinimumDamage)
                 return;
 
             float relativeX = worldPosition.X - hitLimb.WorldPosition.X;

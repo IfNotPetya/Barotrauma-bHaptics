@@ -26,7 +26,7 @@ namespace BarotraumabHaptics.Source.Patches
 
             if(affilicationType == "electricshock")
             {
-                if (!ConfigurationManager.ElectricShockEnabled.Value)
+                if (!ConfigurationManager.Configuration.Health.ElectricShock.Enabled)
                     return;
 
                 if (affliction.Strength <= 0f)
@@ -38,7 +38,7 @@ namespace BarotraumabHaptics.Source.Patches
                 _EletricShockCooldown.Restart();
 
                 float intensity = Math.Clamp(affliction.Strength / 60f, 0.1f, 1f);
-                intensity *= ConfigurationManager.ElectricShockIntensity.Value;
+                intensity *= ConfigurationManager.Configuration.Health.ElectricShock.Intensity;
 
                 HapticManager.PlayEffect("electric_shock", intensity);
 
