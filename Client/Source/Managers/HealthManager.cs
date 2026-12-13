@@ -1,4 +1,5 @@
 ﻿using Barotrauma;
+using Microsoft.Xna.Framework;
 
 namespace BarotraumabHaptics.Source.Managers
 {
@@ -56,14 +57,14 @@ namespace BarotraumabHaptics.Source.Managers
             _heartbeatTimer = interval;
 
 #if DEBUG
-            LuaCsLogger.LogMessage(
+            BarotraumabHaptics.DebugConsole.NewMessage(
                 $"[bHaptics] Heartbeat | " +
                 $"Health: {health:P0} | " +
                 $"Oxygen: {oxygen:F1}% | " +
                 $"Stress: {stress:F2} | " +
                 $"BPM: {bpm:F0} | " +
                 $"Intensity: {intensity:P0} | " +
-                $"Interval: {interval:F3}s"
+                $"Interval: {interval:F3}s", Color.Purple
             );
 #endif
 

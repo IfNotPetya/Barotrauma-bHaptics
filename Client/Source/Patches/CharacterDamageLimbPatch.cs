@@ -41,14 +41,14 @@ namespace BarotraumabHaptics.Source.Patches
             HapticManager.PlayEffect(GetEventId(damageEvent), GetEventIntensity(__result.Damage), 1f, angleAxis ? angleX : 0f, offsetY);
 
 #if DEBUG
-            LuaCsLogger.LogMessage(
+            BarotraumabHaptics.DebugConsole.NewMessage(
                 $"[bHaptics] " +
                 $"Damage_Event: {damageEvent} | " +
                 $"Limb: {hitLimb.type} | " +
                 $"Damage: {__result.Damage:F2} | " +
                 $"X: {relativeX:F2} | " +
                 $"Y: {relativeY:F2} | " +
-                $"Direction: {__instance.AnimController.Dir} | "
+                $"Direction: {__instance.AnimController.Dir} | ", Color.Purple
             );
 #endif
         }

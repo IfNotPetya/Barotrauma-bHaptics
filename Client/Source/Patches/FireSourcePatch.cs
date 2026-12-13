@@ -1,6 +1,7 @@
 ﻿using Barotrauma;
 using BarotraumabHaptics.Source.Managers;
 using HarmonyLib;
+using Microsoft.Xna.Framework;
 using System.Diagnostics;
 
 namespace BarotraumabHaptics.Source.Patches
@@ -40,11 +41,11 @@ namespace BarotraumabHaptics.Source.Patches
             HapticManager.PlayEffect("fire", intensity);
 
 #if DEBUG
-            LuaCsLogger.LogMessage(
+            BarotraumabHaptics.DebugConsole.NewMessage(
                 $"[bHaptics] Fire | " +
                 $"Size: {__instance.Size.X:F2} | " +
                 $"Intensity: {intensity:P0}"
-            );
+            , Color.Purple);
 #endif
         }
     }

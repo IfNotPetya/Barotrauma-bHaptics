@@ -6,38 +6,58 @@ This guide helps resolve common issues with Barotrauma bHaptics.
 
 Before troubleshooting, make sure you have:
 
-- Windows
-- An up-to-date version of Barotrauma
-- LuaCs for Barotrauma with client-side C# enabled
+- Windows (64-bit)
+- A compatible version of Barotrauma with native plugin support
 - bHaptics Player
 - Compatible bHaptics devices
 
-## 1. The mod does not load
+Starting with v0.2.0, Barotrauma bHaptics uses the native Barotrauma Plugin API. LuaCs is no longer required.
 
-- Make sure LuaCs for Barotrauma is installed and enabled.
-- Make sure client-side C# is enabled.
+## 1. The plugin does not load
+
 - Verify that Barotrauma bHaptics is enabled in the mod menu.
+- Make sure native plugin execution has been permitted if prompted.
 - Check whether you are using a compatible version of Barotrauma.
+- Make sure all plugin files and dependencies are present.
 - Restart the game.
-- Check the in-game console for errors.
+- Check the in-game debug console for errors.
+
+The plugin initializes directly from the main menu. Joining a game session is not required for initialization.
 
 Do not enable both a local and a Steam Workshop installation of Barotrauma bHaptics at the same time.
 
+### Common plugin loading errors
+
+| Error | Possible cause |
+|---|---|
+| `MissingMetadata` | Missing or invalid plugin assembly metadata. |
+| `AssemblyFailedToLoad` | Missing, incompatible or invalid plugin assemblies or dependencies. |
+| `PluginThrewException` | An unexpected error occurred during plugin execution. |
+| `Unable to load DLL 'bhaptics_library'` | The native bHaptics library or one of its dependencies could not be loaded. |
+| `Dependency resolution failed` | Missing plugin files or an incorrect installation structure. |
+
+If you encounter any of these errors while using an official release, try reinstalling the plugin before reporting the issue.
+
+Do not manually copy SDK libraries into the Barotrauma installation directory. All required plugin dependencies should be included in the release.
+
 ### Useful links
 
-- [LuaCs for Barotrauma](https://steamcommunity.com/sharedfiles/filedetails/?id=2559634234)
 - [Barotrauma bHaptics Releases](https://github.com/IfNotPetya/Barotrauma-bHaptics/releases)
+- [Barotrauma bHaptics Steam Workshop](https://steamcommunity.com/sharedfiles/filedetails/?id=3854764596)
 
 ## 2. bHaptics Player is not detected
 
 - Make sure bHaptics Player is installed.
 - Make sure bHaptics Player is running.
 - Restart bHaptics Player if necessary.
-- Start a game session and allow the mod to establish a connection.
+- Allow the plugin to establish a connection.
+- Make sure Barotrauma bHaptics is enabled in its configuration.
 
-Barotrauma bHaptics automatically checks the connection approximately once per second while the plugin is active.
+Barotrauma bHaptics automatically checks the connection approximately once per second while its connection update logic is active.
 
 A game restart should normally not be necessary when reconnecting.
+
+The connection can also be established directly from the main menu.
 
 Download: [bHaptics Player](https://www.bhaptics.com/support/downloads/)
 
@@ -49,22 +69,71 @@ Download: [bHaptics Player](https://www.bhaptics.com/support/downloads/)
 - Test your devices directly through bHaptics Player.
 - Disconnect and reconnect the affected devices if necessary.
 
-If your devices do not work in bHaptics Player itself, the issue is most likely unrelated to this mod.
+If your devices do not work in bHaptics Player itself, the issue is most likely unrelated to this plugin.
 
 ## 4. No haptic feedback
 
 If your devices are connected but you do not receive feedback:
 
-- Make sure the mod is enabled in its configuration.
+- Make sure the plugin is enabled in its configuration.
 - Make sure the global intensity is greater than zero.
 - Make sure the corresponding haptic effect is enabled.
 - Check the individual effect intensity.
-- Make sure you are controlling a character in an active game session.
+- Make sure you are controlling a character in an active game session when testing gameplay-related effects.
 - Check the in-game console for playback errors.
 
 Startup feedback can also be disabled individually in the configuration.
 
-## 5. Supported devices
+Unlike gameplay-related effects, startup feedback can be triggered directly from the main menu.
+
+## 5. Configuration issues
+
+Starting with v0.2.0, Barotrauma bHaptics uses a custom JSON-based configuration system.
+
+Configuration files are stored in the following directory, relative to the Barotrauma installation:
+
+`Data/Mods/Barotrauma bHaptics/`
+
+| File | Description |
+|---|---|
+| `config.json` | Current configuration. |
+| `config.json.backup` | Backup of the previous configuration, created when replacing an existing configuration file. |
+| `config.json.tmp` | Temporary file used during configuration saving. |
+
+### Configuration fails to load
+
+- Check the in-game console for configuration errors.
+- Make sure the configuration file contains valid JSON.
+- Make sure Barotrauma has permission to read and write the configuration directory.
+
+If the configuration cannot be initialized, the plugin will not start.
+
+### Restoring a previous configuration
+
+1. Close Barotrauma.
+2. Open the configuration directory.
+3. Create a separate copy of your current configuration files.
+4. If available, copy `config.json.backup` and rename the copy to `config.json`, replacing the current configuration file.
+5. Start Barotrauma.
+
+Configuration backups are not restored automatically.
+
+### Resetting the configuration manually
+
+1. Close Barotrauma.
+2. Open the configuration directory.
+3. Back up or rename `config.json`.
+4. Start Barotrauma.
+
+A new configuration file containing the default settings will be created automatically.
+
+### Upgrading from v0.1.0
+
+Previous LuaCs configuration values are not automatically migrated to the new JSON-based configuration system.
+
+When upgrading to v0.2.0, a new configuration file will be created using the default settings.
+
+## 6. Supported devices
 
 | Device | Support status |
 |---|---|
@@ -81,34 +150,40 @@ Development and hardware testing are primarily performed using a TactSuit Air an
 
 Feedback from users with other devices is appreciated.
 
-## 6. Multiplayer
+## 7. Multiplayer
 
-Barotrauma bHaptics is a client-side mod.
+Barotrauma bHaptics is a client-side plugin.
 
 The server and other players do not need to install Barotrauma bHaptics.
 
 If feedback behaves differently in multiplayer:
 
 - Check whether the issue also occurs in singleplayer.
-- Check for potential conflicts with other installed mods.
+- Check for potential conflicts with other installed mods or plugins.
 - Include your multiplayer environment when reporting the issue.
 
-## 7. Issues after a game update
+## 8. Issues after a game update
 
-Barotrauma updates may introduce changes that affect LuaCs or Harmony patches.
+Barotrauma updates may introduce changes that affect the native Plugin API, assembly compatibility or Harmony patches.
 
-If the mod stops working after an update:
+If the plugin stops working after an update:
 
-- Check for updates to LuaCs.
 - Check for updates to Barotrauma bHaptics.
+- Check whether the installed plugin version is compatible with your current Barotrauma version.
 - Check the GitHub issue tracker for known compatibility issues.
 - Report the issue if it has not already been reported.
 
-## 8. Collecting logs
+## 9. Collecting logs
 
 Open the in-game debug console by pressing F3.
 
-Look for messages starting with `[bHaptics]`.
+Look for messages containing `[BarotraumabHaptics]` or `[bHaptics]`.
+
+A successful initialization should include messages similar to:
+
+- `[bHaptics] Configuration initialized.`
+- `[bHaptics] Barotrauma bHaptics Integration loaded successfully`
+- `[bHaptics] Connection: Uninitialized -> Connected`
 
 Common connection states:
 
@@ -121,11 +196,11 @@ Common connection states:
 | Connected | The SDK is connected to bHaptics Player. |
 | Disposed | The connection manager has been shut down. |
 
-Copy the relevant messages and any associated error details.
+Copy the relevant messages and any associated error details, including stack traces if available.
 
 Remove sensitive or personal information before sharing logs publicly.
 
-## 9. Reporting an issue
+## 10. Reporting an issue
 
 If none of the steps above resolve your issue, please open a bug report on GitHub.
 
@@ -133,10 +208,11 @@ Include:
 
 - Barotrauma version
 - Barotrauma bHaptics version
-- LuaCs version
+- bHaptics Player version
 - bHaptics devices
+- Installation method (Steam Workshop or manual installation)
 - Singleplayer or multiplayer
-- Other installed mods
+- Other installed mods and plugins
 - A description of the issue
 - Steps to reproduce the issue
 - Relevant logs

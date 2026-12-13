@@ -1,4 +1,5 @@
 ﻿using Barotrauma;
+using Microsoft.Xna.Framework;
 using tact_csharp2;
 
 namespace BarotraumabHaptics.Source.Managers
@@ -26,7 +27,7 @@ namespace BarotraumabHaptics.Source.Managers
             }
             catch(Exception e)
             {
-                LuaCsLogger.LogError($"[bHaptics] Playback failed: {e.Message}");
+                BarotraumabHaptics.DebugConsole.NewMessage($"[bHaptics] Playback failed: {e.Message}", Color.Red);
                 return -1;
             }
         }

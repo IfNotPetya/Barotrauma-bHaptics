@@ -5,21 +5,38 @@ All notable changes to Barotrauma bHaptics will be documented here.
 ## [Unreleased]
 
 ### Added
+- Native Barotrauma Plugin API support.
+- Automatic plugin initialization on game startup, including the main menu.
+- Custom native library resolver for the bHaptics SDK.
 - Structured configuration classes for General, Damage, Combat, and Health settings.
 - Reusable FeedbackSettings for individual haptic effects.
-- Configuration loading, saving, and resetting.
+- JSON-based configuration loading, saving, and resetting.
 - Atomic file writing with automatic configuration backups.
+- Troubleshooting instructions for native plugin loading and configuration recovery.
 
 ### Changed
+- Migrated from LuaCs to the native Barotrauma Plugin API.
 - Replaced the LuaCs configuration system with a custom JSON-based implementation.
+- Replaced LuaCs events with native plugin hooks.
+- Replaced LuaCs logging with the native Barotrauma debug console.
 - Updated existing managers and Harmony patches to use the new configuration system.
+- Simplified the project structure and build configuration.
+- Reworked assembly references and dependency deployment.
+- Improved plugin initialization and disposal handling.
+- Updated README and troubleshooting documentation to reflect the new plugin architecture.
 
 ### Fixed
 - Incorrect damage intensity calculation caused by additive instead of multiplicative intensity scaling.
-- Fixed an outdated configuration reference in the connection state change handler that caused a build failure.
 
 ### Removed
+- LuaCs dependency.
+- Legacy LuaCs plugin interfaces and event subscriptions.
 - Legacy XML configuration definitions.
+- Legacy ModConfig.xml and related build configuration.
+
+### Breaking Changes
+- Existing LuaCs configuration values are no longer used and will not be automatically migrated.
+- Barotrauma with native plugin support is now required.
 
 ## [v0.1.0] - 2026-12-13
 

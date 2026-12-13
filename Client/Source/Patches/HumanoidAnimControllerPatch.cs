@@ -1,6 +1,7 @@
 ﻿using Barotrauma;
 using BarotraumabHaptics.Source.Managers;
 using HarmonyLib;
+using Microsoft.Xna.Framework;
 
 namespace BarotraumabHaptics.Source.Patches
 {
@@ -47,9 +48,9 @@ namespace BarotraumabHaptics.Source.Patches
                 HapticManager.PlayEffect("perform_cpr", ConfigurationManager.Configuration.Health.CPR.Intensity);
 
 #if DEBUG
-            LuaCsLogger.Log(
+            BarotraumabHaptics.DebugConsole.NewMessage(
                 $"Rescuer: {rescuer.Name} | Patient: {patient.Name} | LocalPlayer: {localPlayer.Name} | Before: {__state} | After: {___cprPumpTimer}"    
-            );
+            , Color.Purple);
 #endif
         }
     }

@@ -46,13 +46,13 @@ namespace BarotraumabHaptics.Source.Patches
             __state = true;
 
 #if DEBUG
-            LuaCsLogger.LogMessage(
+            BarotraumabHaptics.DebugConsole.NewMessage(
                 $"[bHaptics] Explosion | " +
                 $"Distance: {distance:F2} | " +
                 $"Radius: {radius:F2} | " +
                 $"Intensity: {intensity:P0} | " +
                 $"CameraShake: {__instance.CameraShake} | " +
-                $"Direction: {(angleX == 0f ? "Front" : "Back")}"
+                $"Direction: {(angleX == 0f ? "Front" : "Back")}", Color.Purple
             );
 #endif
         }

@@ -1,42 +1,47 @@
 ﻿using Barotrauma;
-using Barotrauma.LuaCs;
-using Barotrauma.LuaCs.Events;
+using Barotrauma.Plugins;
 using BarotraumabHaptics.Source.Managers;
 using HarmonyLib;
+using Microsoft.Xna.Framework;
 using System.Diagnostics;
 using System.Reflection;
+using System.Runtime.InteropServices;
 using tact_csharp2;
 
 namespace BarotraumabHaptics
 {
-    public partial class BarotraumabHaptics : IAssemblyPlugin, IEventUpdate
+    public partial class BarotraumabHaptics : IBarotraumaPlugin
     {
+        public static readonly IDebugConsole DebugConsole = PluginServiceProvider.GetService<IDebugConsole>();
+        public static readonly ISimpleHookService hookService = PluginServiceProvider.GetService<ISimpleHookService>();
+
         private Harmony? harmony;
         private Stopwatch? _connectionTimer;
 
         private bool _sdkInitialized = false;
-        private bool _eventsSubscribed = false;
 
         private readonly string bHaptics_applicationKey = "6b17d09064e0f1a748ba1484";
 
-        public void Initialize()
+        public void Init()
         {
             if (!ConfigurationManager.Initialize())
             {
-                LuaCsLogger.LogError($"[bHaptics] Failed to initialize configuration.");
+                DebugConsole.NewMessage($"[bHaptics] Failed to initialize configuration.", Color.Red);
                 return;
             }
 
             var key = Assembly.GetExecutingAssembly().GetCustomAttributes<AssemblyMetadataAttribute>().FirstOrDefault(a => a.Key == "BhapticsApiKey")?.Value;
             if (string.IsNullOrEmpty(key))
             {
-                LuaCsLogger.LogError("[bHaptics] Unable to load apiKey!");
+                DebugConsole.NewMessage("[bHaptics] Unable to load apiKey!", Color.Red);
                 return;
             }
 
+            NativeLibrary.SetDllImportResolver(typeof(BhapticsSDK2Wrapper).Assembly, ResolveNativeLibrary);
+
             if(!BhapticsSDK2Wrapper.registryAndInit(key, bHaptics_applicationKey, "Barotrauma"))
             {
-                LuaCsLogger.LogError("[bHaptics] Failed to initialize bHaptics SDK2!");
+                DebugConsole.NewMessage("[bHaptics] Failed to initialize bHaptics SDK2!", Color.Red);
                 return;
             }
             _sdkInitialized = true;
@@ -48,7 +53,7 @@ namespace BarotraumabHaptics
             }
             catch (Exception ex)
             {
-                LuaCsLogger.LogError($"[bHaptics] Failed to apply Harmony patches! Error: {ex.ToString()}");
+                DebugConsole.NewMessage($"[bHaptics] Failed to apply Harmony patches! Error: {ex.ToString()}", Color.Red);
                 Dispose();
                 return;
             }
@@ -58,25 +63,27 @@ namespace BarotraumabHaptics
             _connectionTimer = Stopwatch.StartNew();
             ConnectionManager.SetState(ConnectionManager.ConnectionState.Uninitialized);
 
-            LuaCsSetup.Instance.EventService.Subscribe<IEventUpdate>(this);
-            _eventsSubscribed = true;
+            hookService.RegisterHook<PluginOnPostUpdateDelegate>(OnUpdate);
 
-            LuaCsLogger.LogMessage("[bHaptics] Barotrauma bHaptics Integration loaded successfully");
+            DebugConsole.NewMessage("[bHaptics] Barotrauma bHaptics Integration loaded successfully", Color.Green);
         }
 
-        public void OnLoadCompleted()
+        public IntPtr ResolveNativeLibrary(string libraryName, Assembly assembly, DllImportSearchPath? searchPath)
+        {
+            if (libraryName != "bhaptics_library")
+                return IntPtr.Zero;
+
+            return NativeLibrary.Load(Path.Combine(Path.GetDirectoryName(assembly.Location)!, "bhaptics_library.dll"));
+        }
+
+        public void OnContentLoaded()
         {
             // Currently not required
         }
 
-        public void PreInitPatching()
+        public void OnUpdate(float deltaTime)
         {
-            // Currently not required
-        }
-
-        public void OnUpdate(double deltaTime)
-        {
-            if (!_sdkInitialized || !_eventsSubscribed || !ConfigurationManager.IsInitialized || !ConfigurationManager.Configuration.General.Enabled)
+            if (!_sdkInitialized || !ConfigurationManager.IsInitialized || !ConfigurationManager.Configuration.General.Enabled)
                 return;
 
             HealthManager.Update(deltaTime);
@@ -92,22 +99,6 @@ namespace BarotraumabHaptics
 
         public void Dispose()
         {
-            if(_eventsSubscribed)
-            {
-                try
-                {
-                    LuaCsSetup.Instance.EventService.Unsubscribe<IEventUpdate>(this);
-                }
-                catch (Exception ex)
-                {
-                    LuaCsLogger.LogError($"[bHaptics] Failed to unsubscribe to events! Error: {ex.ToString()}");
-                }
-                finally
-                {
-                    _eventsSubscribed = false;
-                }
-            }
-
             ConnectionManager.StateChanged -= OnConnectionStateChanged;
 
             if(_connectionTimer != null)
@@ -122,7 +113,7 @@ namespace BarotraumabHaptics
             }
             catch (Exception ex)
             {
-                LuaCsLogger.LogError($"[bHaptics] Failed to remove Harmony patches! Error: {ex.ToString()}");
+                DebugConsole.NewMessage($"[bHaptics] Failed to remove Harmony patches! Error: {ex.ToString()}", Color.Red);
             } 
             finally
             {

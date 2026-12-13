@@ -1,6 +1,7 @@
 ﻿using Barotrauma;
 using BarotraumabHaptics.Source.Managers;
 using HarmonyLib;
+using Microsoft.Xna.Framework;
 using System.Diagnostics;
 
 namespace BarotraumabHaptics.Source.Patches
@@ -43,10 +44,10 @@ namespace BarotraumabHaptics.Source.Patches
                 HapticManager.PlayEffect("electric_shock", intensity);
 
 #if DEBUG
-                LuaCsLogger.LogMessage(
+                BarotraumabHaptics.DebugConsole.NewMessage(
                     $"[bHaptics] Electric Shock | " +
                     $"Strength: {affliction.Strength:F2} | " +
-                    $"Intensity: {intensity:P0}"
+                    $"Intensity: {intensity:P0}", Color.Purple
                 );
 #endif
             }

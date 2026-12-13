@@ -1,37 +1,87 @@
-﻿<Project Sdk="Microsoft.NET.Sdk">
+﻿ <Project Sdk="Microsoft.NET.Sdk">
+
+  <Import Project="..\Build.props" />
+
   <PropertyGroup>
+    <TargetFramework>net8.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <PlatformTarget>x64</PlatformTarget>
+
     <PlatformName>Windows</PlatformName>
     <BuildTarget>Client</BuildTarget>
+    <DefineConstants>$(DefineConstants);CLIENT;WINDOWS</DefineConstants>
+
+    <RootNamespace>$(ModName)</RootNamespace>
+    <AssemblyName>$(ModName)</AssemblyName>
+    <CopyLocalLockFileAssemblies>true</CopyLocalLockFileAssemblies>
   </PropertyGroup>
 
-  <Import Project="../Build.props" />
-  
-  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">
-    <DefineConstants>TRACETRACE;CLIENT;WINDOWS</DefineConstants>
-    <TreatWarningsAsErrors>False</TreatWarningsAsErrors>
-  </PropertyGroup>
-
-  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Release|x64'">
-    <DefineConstants>TRACETRACE;CLIENT;WINDOWS</DefineConstants>
-    <TreatWarningsAsErrors>False</TreatWarningsAsErrors>
-  </PropertyGroup>
-
-  <Target Name="CopyFiles" AfterTargets="Build">
-    <ItemGroup>
-      <Assemblies Include="$(TargetDir)$(TargetName).dll" />
-      <DepsFiles Include="$(TargetDir)$(TargetName).deps.json" />
-    </ItemGroup>
-    <Copy SourceFiles="@(Assemblies)" DestinationFiles="$(ModDeployDir)bin\Client\Windows\$(TargetName).dll" />
-    <Copy SourceFiles="@(DepsFiles)" DestinationFiles="$(ModDeployDir)bin\Client\Windows\$(TargetName).deps.json" />
-  </Target>
-
-  <ItemGroup>
-    <Reference Include="tact-csharp2">
-      <HintPath>..\Assets\Content\Dependencies\tact-csharp2.dll</HintPath>
-    </Reference>
+  <ItemGroup Condition="'$(UsePublicizedAssemblies)' != 'true'">
+    <PackageReference Include="Barotrauma.ReferenceAssemblies.Vanilla" GeneratePathProperty="true" Version="*" />
   </ItemGroup>
 
-	<ItemGroup>
-		<AssemblyMetadata Include="BhapticsApiKey" Value="$(BHAPTICS_API_KEY)" />
-	</ItemGroup>
+  <ItemGroup Condition="'$(UsePublicizedAssemblies)' == 'true'">
+    <PackageReference Include="Barotrauma.ReferenceAssemblies.Vanilla.Publicized" GeneratePathProperty="true" Version="*" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Barotrauma.ReferenceAssemblies.Libraries" Version="*" />
+    <PackageReference Include="HarmonyX" Version="2.16.0" />
+  </ItemGroup>
+
+    <ItemGroup>
+        <Reference Include="tact-csharp2">
+            <HintPath>..\Assets\Dependencies\tact-csharp2.dll</HintPath>
+            <Private>false</Private>
+        </Reference>
+    </ItemGroup>
+
+  <ItemGroup>
+    <Folder Include="Source\" />
+  </ItemGroup>
+
+  <PropertyGroup>
+    <BarotraumaPackageAssembly Condition="'$(UsePublicizedAssemblies)' != 'true'">$(PkgBarotrauma_ReferenceAssemblies_Vanilla)</BarotraumaPackageAssembly>
+    <BarotraumaPackageAssembly Condition="'$(UsePublicizedAssemblies)' == 'true'">$(PkgBarotrauma_ReferenceAssemblies_Vanilla_Publicized)</BarotraumaPackageAssembly>
+  </PropertyGroup>
+
+  <Target Name="ReadGameVersion" AfterTargets="ResolveReferences" BeforeTargets="GenerateAssemblyInfo">
+    <GetAssemblyIdentity AssemblyFiles="$(BarotraumaPackageAssembly)\assemblies\Windows\Barotrauma.dll">
+      <Output TaskParameter="Assemblies" ItemName="GameAssemblyIdentity" />
+    </GetAssemblyIdentity>
+
+    <PropertyGroup>
+      <GameVersion>@(GameAssemblyIdentity->'%(Version)')</GameVersion>
+    </PropertyGroup>
+
+    <Message Importance="High" Text="Detected Barotrauma version: $(GameVersion)" />
+
+    <ItemGroup>
+      <AssemblyAttribute Include="System.Reflection.AssemblyMetadataAttribute">
+        <_Parameter1>RepositoryUrl</_Parameter1>
+        <_Parameter2>$(RepositoryURL)</_Parameter2>
+      </AssemblyAttribute>
+
+      <AssemblyAttribute Include="System.Reflection.AssemblyMetadataAttribute">
+        <_Parameter1>GameVersion</_Parameter1>
+        <_Parameter2>$(GameVersion)</_Parameter2>
+      </AssemblyAttribute>
+    </ItemGroup>
+  </Target>
+
+    <ItemGroup>
+        <AssemblyMetadata Include="BhapticsApiKey" Value="$(BHAPTICS_API_KEY)" />
+    </ItemGroup>
+
+     <Target Name="CopyFiles" AfterTargets="Build">
+    <ItemGroup>
+      <FilesToCopy Include="$(TargetDir)$(TargetName).dll" />
+      <FilesToCopy Include="$(TargetDir)$(TargetName).deps.json" />
+      <FilesToCopy Include="$(TargetDir)$(TargetName).pdb" />
+    </ItemGroup>
+
+    <Copy SourceFiles="@(FilesToCopy)" DestinationFolder="$(ModDeployDir)\$(ModName)\$(PlatformName)\$(BuildTarget)" />
+  </Target>
+
 </Project>

@@ -1,21 +1,46 @@
-<Project Sdk="Microsoft.NET.Sdk">
+﻿<Project Sdk="Microsoft.NET.Sdk">
 
-    <PropertyGroup>
-        <TargetFramework>net8.0</TargetFramework>
-        <ImplicitUsings>enable</ImplicitUsings>
-        <Nullable>enable</Nullable>
-        <RootNamespace>ModAssets</RootNamespace>
-        <LangVersion>latest</LangVersion>
-        <GenerateAssemblyInfo>false</GenerateAssemblyInfo>
-        <GenerateTargetFrameworkAttribute>false</GenerateTargetFrameworkAttribute>
-    </PropertyGroup>
+  <Import Project="..\Build.props" />
 
-    <Import Project="../Build.props" />
+  <PropertyGroup>
+    <TargetFramework>net8.0</TargetFramework>
+    <DisableFastUpToDateCheck>true</DisableFastUpToDateCheck>
+  </PropertyGroup>
 
-    <Target Name="CopyFiles" AfterTargets="Build">
-        <ItemGroup>
-            <Content Include="$(ProjectDir)Content\**\*.*" />
-        </ItemGroup>
-        <Copy SourceFiles="@(Content)" DestinationFolder="$(ModDeployDir)%(RecursiveDir)" />
-    </Target>
+  <UsingTask TaskName="ReplaceTokenInFile" TaskFactory="RoslynCodeTaskFactory" AssemblyFile="$(MSBuildToolsPath)\Microsoft.Build.Tasks.Core.dll">
+
+    <ParameterGroup>
+      <FilePath ParameterType="System.String" Required="true" />
+      <Token ParameterType="System.String" Required="true" />
+      <Value ParameterType="System.String" Required="true" />
+    </ParameterGroup>
+
+    <Task>
+      <Code Type="Fragment" Language="cs">
+        <![CDATA[
+          var text = System.IO.File.ReadAllText(FilePath);
+          text = text.Replace(Token, Value);
+          System.IO.File.WriteAllText(FilePath, text);
+        ]]>
+      </Code>
+    </Task>
+
+  </UsingTask>
+
+  <Target Name="CopyModFiles" AfterTargets="CopyFilesToOutputDirectory">
+
+    <ItemGroup>
+      <ModFiles Include="$(MSBuildThisFileDirectory)filelist.xml" />
+      <ModFiles Include="$(MSBuildThisFileDirectory)PluginInfo.xml" />
+      <ModContentFiles Include="$(MSBuildThisFileDirectory)Dependencies\**\*" />
+
+      <ModFilesDest Include="@(ModFiles->'$(ModDeployDir)\$(ModName)\%(Filename)%(Extension)')" />
+    </ItemGroup>
+
+    <Copy SourceFiles="@(ModFiles)" DestinationFolder="$(ModDeployDir)\$(ModName)" />
+    <Copy SourceFiles="@(ModContentFiles)" DestinationFiles="@(ModContentFiles->'$(ModDeployDir)\$(ModName)\Dependencies\%(RecursiveDir)%(Filename)%(Extension)')" SkipUnchangedFiles="true" />
+
+    <ReplaceTokenInFile FilePath="%(ModFilesDest.Identity)" Token="%ModName%" Value="$(ModName)" />
+  </Target>
+
 </Project>

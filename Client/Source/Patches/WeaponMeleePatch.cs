@@ -2,6 +2,7 @@
 using Barotrauma.Items.Components;
 using BarotraumabHaptics.Source.Managers;
 using HarmonyLib;
+using Microsoft.Xna.Framework;
 
 namespace BarotraumabHaptics.Source.Patches
 {
@@ -42,7 +43,7 @@ namespace BarotraumabHaptics.Source.Patches
             HapticManager.PlayEffect(eventId, ConfigurationManager.Configuration.Combat.MeleeRecoil.Intensity);
 
 #if DEBUG
-            LuaCsLogger.LogMessage($"[bHaptics] Melee Swing: {weapon.Prefab.Identifier} | Left: {isLeftHand} | Right: {isRightHand}");
+            BarotraumabHaptics.DebugConsole.NewMessage($"[bHaptics] Melee Swing: {weapon.Prefab.Identifier} | Left: {isLeftHand} | Right: {isRightHand}", Color.Purple);
 #endif
         }
     }
