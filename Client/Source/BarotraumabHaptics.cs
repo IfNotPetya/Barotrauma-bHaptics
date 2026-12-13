@@ -70,7 +70,7 @@ namespace BarotraumabHaptics
             LuaCsSetup.Instance.EventService.Subscribe<IEventUpdate>(this);
             _eventsSubscribed = true;
 
-            LuaCsLogger.LogMessage("Barotrauma bHaptics Integration loaded successfully");
+            LuaCsLogger.LogMessage("[bHaptics] Barotrauma bHaptics Integration loaded successfully");
         }
 
         public void OnLoadCompleted()
