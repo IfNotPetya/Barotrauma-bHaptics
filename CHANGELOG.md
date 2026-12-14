@@ -13,6 +13,14 @@ All notable changes to Barotrauma bHaptics will be documented here.
 - JSON-based configuration loading, saving, and resetting.
 - Atomic file writing with automatic configuration backups.
 - Troubleshooting instructions for native plugin loading and configuration recovery.
+- Added a native in-game configuration menu accessible via F9.
+- Added dedicated configuration categories for General, Damage, Combat, and Health settings.
+- Added dynamic configuration controls generated through reflection.
+- Added individual feedback toggles and intensity sliders.
+- Added English and German localization for configuration options.
+- Added localized tooltips describing individual settings.
+- Added configurable minimum and maximum heart rate values.
+- Added automatic disabling of intensity sliders when their associated feedback is disabled.
 
 ### Changed
 - Migrated from LuaCs to the native Barotrauma Plugin API.
@@ -27,6 +35,9 @@ All notable changes to Barotrauma bHaptics will be documented here.
 - Reworked explosion detection using affliction-based filtering.
 - Updated bHaptics SDK dependency deployment to place required libraries alongside the main plugin assembly.
 - Simplified debug console output by removing redundant logging prefixes.
+- Improved configuration accessibility through a native graphical interface.
+- Unified the layout of configuration controls for a consistent user experience.
+- Updated the build and deployment process to include localization files.
 
 ### Fixed
 - Incorrect damage intensity calculation caused by additive instead of multiplicative intensity scaling.
