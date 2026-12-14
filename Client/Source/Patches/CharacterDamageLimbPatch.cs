@@ -19,7 +19,7 @@ namespace BarotraumabHaptics.Source.Patches
             if (Character.Controlled == null || __instance != Character.Controlled || hitLimb == null || __result.Damage <= 0)
                 return;
 
-            if (HapticManager.ActiveExplosionCount > 0)
+            if (HapticManager.ActiveExplosionCount > 0 || HapticManager.ActiveElectricShockCount > 0)
                 return;
 
             if (__result.Damage < ConfigurationManager.Configuration.Damage.MinimumDamage)

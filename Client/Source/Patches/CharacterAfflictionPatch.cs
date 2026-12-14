@@ -2,18 +2,15 @@
 using BarotraumabHaptics.Source.Managers;
 using HarmonyLib;
 using Microsoft.Xna.Framework;
-using System.Diagnostics;
 
 namespace BarotraumabHaptics.Source.Patches
 {
-    [HarmonyPatch(typeof(CharacterHealth), nameof(CharacterHealth.ApplyAffliction))]
+    [HarmonyPatch(typeof(CharacterHealth), nameof(CharacterHealth.AddAffliction))]
     internal static class CharacterAfflictionPatch
     {
 
-        private static readonly Stopwatch _EletricShockCooldown = new();
-
         [HarmonyPostfix]
-        private static void Postfix(CharacterHealth __instance, Affliction affliction)
+        private static void Postfix(CharacterHealth __instance, Affliction newAffliction)
         {
             Character character = Character.Controlled;
 
@@ -23,22 +20,17 @@ namespace BarotraumabHaptics.Source.Patches
             if (__instance != character.CharacterHealth)
                 return;
 
-            string affilicationType = affliction.Prefab.Identifier.Value;
+            string affilicationType = newAffliction.Prefab.Identifier.Value;
 
             if(affilicationType == "electricshock")
             {
                 if (!ConfigurationManager.Configuration.Health.ElectricShock.Enabled)
                     return;
 
-                if (affliction.Strength <= 0f)
+                if (newAffliction.Strength <= 0f)
                     return;
 
-                if (_EletricShockCooldown.IsRunning && _EletricShockCooldown.ElapsedMilliseconds < 1000)
-                    return;
-
-                _EletricShockCooldown.Restart();
-
-                float intensity = Math.Clamp(affliction.Strength / 60f, 0.1f, 1f);
+                float intensity = Math.Clamp(newAffliction.Strength / 60f, 0.1f, 1f);
                 intensity *= ConfigurationManager.Configuration.Health.ElectricShock.Intensity;
 
                 HapticManager.PlayEffect("electric_shock", intensity);
@@ -46,7 +38,7 @@ namespace BarotraumabHaptics.Source.Patches
 #if DEBUG
                 BarotraumabHaptics.DebugConsole.NewMessage(
                     $"Electric Shock | " +
-                    $"Strength: {affliction.Strength:F2} | " +
+                    $"Strength: {newAffliction.Strength:F2} | " +
                     $"Intensity: {intensity:P0}", Color.Purple
                 );
 #endif

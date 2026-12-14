@@ -59,6 +59,8 @@ All notable changes to Barotrauma bHaptics will be documented here.
 - Unintended explosion feedback when firing handheld weapons and submarine turrets.
 - Repeated plugin approval prompts when launching Barotrauma.
 - Fixed CI/CD build and artifact validation to support the new native plugin architecture and deployment structure.
+- Fixed electric shock feedback not triggering after migration to the native plugin API.
+- Fixed duplicate damage feedback caused by electrical repair and wiring failures.
 
 ### Removed
 - LuaCs dependency.

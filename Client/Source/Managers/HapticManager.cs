@@ -8,6 +8,7 @@ namespace BarotraumabHaptics.Source.Managers
         public static bool CanPlayEffect => ConnectionManager.IsConnected;
 
         public static int ActiveExplosionCount { get; set; }
+        public static int ActiveElectricShockCount { get; set; }
 
         public static int PlayEffect(string eventId, float intensity = 1f, float duration = 1f, float angleX = 0f, float offsetY = 0f)
         {
@@ -30,9 +31,12 @@ namespace BarotraumabHaptics.Source.Managers
             }
         }
 
+        public static bool IsEffectPlaying(string eventId) => BhapticsSDK2Wrapper.isPlayingByEventId(eventId);
+
         public static void Reset()
         {
             ActiveExplosionCount = 0;
+            ActiveElectricShockCount = 0;
         }
     }
 }
