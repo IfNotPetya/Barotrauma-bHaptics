@@ -1,0 +1,62 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<infotexts language="English" nowhitespace="false" translatedname="English">
+	<bhaptics.general.enabled>Enable bHaptics</bhaptics.general.enabled>
+	<bhaptics.general.enabled.tooltip>Enable or disable all bHaptics feedback.</bhaptics.general.enabled.tooltip>
+
+	<bhaptics.general.globalintensity>Global Intensity</bhaptics.general.globalintensity>
+	<bhaptics.general.globalintensity.tooltip>Global intensity multiplier applied to all haptic effects.</bhaptics.general.globalintensity.tooltip>
+
+	<bhaptics.general.startup>Startup Feedback</bhaptics.general.startup>
+	<bhaptics.general.startup.tooltip>Play a haptic effect when the connection to the bHaptics Player is established.</bhaptics.general.startup.tooltip>
+
+	<bhaptics.general.menukey>Menu Key</bhaptics.general.menukey>
+	<bhaptics.general.menukey.tooltip>Key to open this configuration menu</bhaptics.general.menukey.tooltip>
+	
+	<!-- Damage -->
+	<bhaptics.damage.damage>Damage Feedback</bhaptics.damage.damage>
+	<bhaptics.damage.damage.tooltip>Enable localized haptic feedback when your character takes damage.</bhaptics.damage.damage.tooltip>
+
+	<bhaptics.damage.minimumdamage>Minimum Damage</bhaptics.damage.minimumdamage>
+	<bhaptics.damage.minimumdamage.tooltip>Minimum damage required to trigger haptic feedback. Higher values reduce excessive feedback from minor and continuous damage.</bhaptics.damage.minimumdamage.tooltip>
+
+	<bhaptics.damage.maximumintensitydamage>Full Intensity Damage</bhaptics.damage.maximumintensitydamage>
+	<bhaptics.damage.maximumintensitydamage.tooltip>Damage required to reach maximum haptic intensity. Lower values make damage feedback more sensitive.</bhaptics.damage.maximumintensitydamage.tooltip>
+
+	<!-- Combat -->
+	<bhaptics.combat.rangedrecoil>Ranged Weapon Recoil</bhaptics.combat.rangedrecoil>
+	<bhaptics.combat.rangedrecoil.tooltip>Enable weapon-specific recoil feedback with automatic hand detection.</bhaptics.combat.rangedrecoil.tooltip>
+
+	<bhaptics.combat.meleerecoil>Melee Weapon Feedback</bhaptics.combat.meleerecoil>
+	<bhaptics.combat.meleerecoil.tooltip>Enable haptic feedback when performing melee attacks.</bhaptics.combat.meleerecoil.tooltip>
+
+	<bhaptics.combat.explosion>Explosions</bhaptics.combat.explosion>
+	<bhaptics.combat.explosion.tooltip>Enable directional haptic feedback for nearby explosions.</bhaptics.combat.explosion.tooltip>
+	
+	<!-- Health -->
+	<bhaptics.health.heartbeat>Dynamic Heartbeat</bhaptics.health.heartbeat>
+	<bhaptics.health.heartbeat.tooltip>Enable dynamic heartbeat feedback based on health and oxygen levels.</bhaptics.health.heartbeat.tooltip>
+
+	<bhaptics.health.healththreshold>Health Threshold</bhaptics.health.healththreshold>
+	<bhaptics.health.healththreshold.tooltip>Health ratio below which heartbeat feedback becomes active. A value of 0.5 represents 50% health.</bhaptics.health.healththreshold.tooltip>
+
+	<bhaptics.health.oxygenthreshold>Oxygen Threshold</bhaptics.health.oxygenthreshold>
+	<bhaptics.health.oxygenthreshold.tooltip>Oxygen percentage below which heartbeat feedback becomes active.</bhaptics.health.oxygenthreshold.tooltip>
+
+	<bhaptics.health.minimumbpm>Minimum Heart Rate (BPM)</bhaptics.health.minimumbpm>
+	<bhaptics.health.minimumbpm.tooltip>Minimum heartbeat frequency when heartbeat feedback is active.</bhaptics.health.minimumbpm.tooltip>
+
+	<bhaptics.health.maximumbpm>Maximum Heart Rate (BPM)</bhaptics.health.maximumbpm>
+	<bhaptics.health.maximumbpm.tooltip>Maximum heartbeat frequency reached during critical health or severe oxygen deprivation.</bhaptics.health.maximumbpm.tooltip>
+	
+	<bhaptics.health.cpr>CPR</bhaptics.health.cpr>
+	<bhaptics.health.cpr.tooltip>Enable haptic feedback when your character is receiving CPR or performing CPR.</bhaptics.health.cpr.tooltip>
+
+	<bhaptics.health.deathheartbeat>Death Heartbeat</bhaptics.health.deathheartbeat>
+	<bhaptics.health.deathheartbeat.tooltip>Play a gradually slowing heartbeat effect when your character dies.</bhaptics.health.deathheartbeat.tooltip>
+
+	<bhaptics.health.electricshock>Electric Shock</bhaptics.health.electricshock>
+	<bhaptics.health.electricshock.tooltip>Enable haptic feedback when your character receives an electric shock.</bhaptics.health.electricshock.tooltip>
+
+	<bhaptics.health.fire>Fire</bhaptics.health.fire>
+	<bhaptics.health.fire.tooltip>Enable haptic feedback when your character is exposed to fire.</bhaptics.health.fire.tooltip>
+</infotexts>

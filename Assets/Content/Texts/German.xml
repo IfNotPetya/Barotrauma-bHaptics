@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<infotexts language="German" nowhitespace="false" translatedname="Deutsch">
+    <bhaptics.general.enabled>bHaptics aktivieren</bhaptics.general.enabled>
+    <bhaptics.general.enabled.tooltip>Aktiviert sämtliche haptischen Effekte.</bhaptics.general.enabled.tooltip>
+</infotexts>

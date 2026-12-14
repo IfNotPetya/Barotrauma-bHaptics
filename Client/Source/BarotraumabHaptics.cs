@@ -1,8 +1,10 @@
 ﻿using Barotrauma;
 using Barotrauma.Plugins;
+using BarotraumabHaptics.Source.GUI;
 using BarotraumabHaptics.Source.Managers;
 using HarmonyLib;
 using Microsoft.Xna.Framework;
+using Microsoft.Xna.Framework.Input;
 using System.Diagnostics;
 using System.Reflection;
 using System.Runtime.InteropServices;
@@ -65,6 +67,8 @@ namespace BarotraumabHaptics
 
             hookService.RegisterHook<PluginOnPostUpdateDelegate>(OnUpdate);
 
+            ConfigurationMenu.Create();
+
             DebugConsole.NewMessage("Barotrauma bHaptics Integration loaded successfully", Color.Green);
         }
 
@@ -83,6 +87,12 @@ namespace BarotraumabHaptics
 
         public void OnUpdate(float deltaTime)
         {
+            if (ConfigurationManager.IsInitialized && PlayerInput.KeyHit(ConfigurationManager.Configuration.General.MenuKey))
+                ConfigurationMenu.Toggle();
+
+            if (ConfigurationMenu.frame != null && ConfigurationMenu.HasOpen())
+                ConfigurationMenu.frame.AddToGUIUpdateList(order: 1);
+
             if (!_sdkInitialized || !ConfigurationManager.IsInitialized || !ConfigurationManager.Configuration.General.Enabled)
                 return;
 
