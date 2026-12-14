@@ -46,10 +46,13 @@ jobs:
         run: |
           $requiredFiles = @(
             "dist/filelist.xml",
-            "dist/ModConfig.xml",
-            "dist/bin/Client/Windows/BarotraumabHaptics.dll",
-            "dist/bin/Client/Windows/BarotraumabHaptics.deps.json",
-            "dist/Dependencies/tact-csharp2.dll"
+            "dist/PluginInfo.xml",
+            "dist/Windows/Client/BarotraumabHaptics.dll",
+            "dist/Windows/Client/BarotraumabHaptics.deps.json",
+            "dist/Windows/Client/tact-csharp2.dll",
+            "dist/Windows/Client/bhaptics_library.dll",
+            "dist/Texts/English.xml",
+            "dist/Texts/German.xml"
           )
 
           foreach ($file in $requiredFiles) {
@@ -61,7 +64,9 @@ jobs:
           }
 
           [xml]$filelist = Get-Content "dist/filelist.xml" -Raw
-          [xml]$modConfig = Get-Content "dist/ModConfig.xml" -Raw
+          [xml]$pluginInfo = Get-Content "dist/PluginInfo.xml" -Raw
+          [xml]$english = Get-Content "dist/Texts/English.xml" -Raw
+          [xml]$german = Get-Content "dist/Texts/German.xml" -Raw
 
           Write-Host "Mod validation successful!"
           
