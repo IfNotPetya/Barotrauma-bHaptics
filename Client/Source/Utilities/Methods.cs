@@ -23,11 +23,11 @@ namespace BarotraumabHaptics.Source.Utilities
             float offsetY = Math.Clamp(localY / height, -0.5f, 0.5f);
 
 #if DEBUG
-            LuaCsLogger.LogMessage(
+            BarotraumabHaptics.DebugConsole.NewMessage(
                 $"Torso Height: {height:F2} | " +
                 $"Rotation: {rotation:F2} | " +
                 $"Local Y: {localY:F2} | " +
-                $"Offset Y: {offsetY:F3}"
+                $"Offset Y: {offsetY:F3}", Color.Purple
             );
 #endif
             return offsetY;

@@ -12,15 +12,15 @@ namespace BarotraumabHaptics.Source.Patches
         private static void Prefix(Explosion __instance, Vector2 worldPosition, out bool __state)
         {
             __state = false;
-            if (!ConfigurationManager.ExplosionEnabled.Value)
+            if (!ConfigurationManager.Configuration.Combat.Explosion.Enabled)
+                return;
+
+            if (!__instance.Attack.Afflictions.Any())
                 return;
 
             Character character = Character.Controlled;
 
             if (character == null || character.IsDead)
-                return;
-
-            if (HapticManager.ActiveTurretLaunchCount > 0)
                 return;
 
             if (__instance.CameraShake <= 0f || __instance.CameraShakeRange <= 0f)
@@ -39,20 +39,22 @@ namespace BarotraumabHaptics.Source.Patches
             float facingX = relativePosition.X * character.AnimController.Dir;
             float angleX = facingX < 0f ? 180f : 0f;
 
-            intensity *= ConfigurationManager.ExplosionIntensity.Value;
+            intensity *= ConfigurationManager.Configuration.Combat.Explosion.Intensity;
 
             HapticManager.PlayEffect("explosion", intensity, 1f, angleX);
             HapticManager.ActiveExplosionCount++;
             __state = true;
 
 #if DEBUG
-            LuaCsLogger.LogMessage(
-                $"[bHaptics] Explosion | " +
+            BarotraumabHaptics.DebugConsole.NewMessage(
+                $"Explosion | " +
+                $"Attack Force: {__instance.Attack.Force} | " +
+                $"Attack Range: {__instance.Attack.Range} | " +
                 $"Distance: {distance:F2} | " +
                 $"Radius: {radius:F2} | " +
                 $"Intensity: {intensity:P0} | " +
                 $"CameraShake: {__instance.CameraShake} | " +
-                $"Direction: {(angleX == 0f ? "Front" : "Back")}"
+                $"Direction: {(angleX == 0f ? "Front" : "Back")}", Color.Purple
             );
 #endif
         }

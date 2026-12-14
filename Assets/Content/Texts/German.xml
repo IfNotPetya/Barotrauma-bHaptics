@@ -1,0 +1,83 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<infotexts language="German" nowhitespace="false" translatedname="Deutsch">
+	<!-- Others -->
+	<bhaptics.pressanybutton>Beliebige Taste drücken...</bhaptics.pressanybutton>
+
+	<!-- Buttons -->
+	<bhaptics.buttons.reset>Zurücksetzen</bhaptics.buttons.reset>
+	<bhaptics.buttons.cancel>Abbrechen</bhaptics.buttons.cancel>
+	<bhaptics.buttons.save>Speichern</bhaptics.buttons.save>
+
+	<!-- Categories -->
+	<bhaptics.categories.general>Allgemein</bhaptics.categories.general>
+	<bhaptics.categories.damage>Schaden</bhaptics.categories.damage>
+	<bhaptics.categories.combat>Kampf</bhaptics.categories.combat>
+	<bhaptics.categories.health>Gesundheit</bhaptics.categories.health>
+
+	<!-- Validation -->
+	<bhaptics.validation.saved.title>Einstellungen gespeichert!</bhaptics.validation.saved.title>
+	<bhaptics.validation.saved.desc>Die Einstellungen wurden erfolgreich gespeichert.</bhaptics.validation.saved.desc>
+	<bhaptics.validation.failed>Ungültige Einstellungen!</bhaptics.validation.failed>
+	<bhaptics.validation.reset>Einstellungen zurückgesetzt!</bhaptics.validation.reset>
+
+	<!-- General -->
+	<bhaptics.general.enabled>bHaptics aktivieren</bhaptics.general.enabled>
+	<bhaptics.general.enabled.tooltip>Aktiviert oder deaktiviert sämtliche haptischen Effekte von bHaptics.</bhaptics.general.enabled.tooltip>
+
+	<bhaptics.general.globalintensity>Globale Intensität</bhaptics.general.globalintensity>
+	<bhaptics.general.globalintensity.tooltip>Globaler Intensitätsmultiplikator für alle haptischen Effekte.</bhaptics.general.globalintensity.tooltip>
+
+	<bhaptics.general.startup>Start-Feedback</bhaptics.general.startup>
+	<bhaptics.general.startup.tooltip>Spielt einen haptischen Effekt ab, sobald die Verbindung zum bHaptics Player hergestellt wurde.</bhaptics.general.startup.tooltip>
+
+	<bhaptics.general.menukey>Menütaste</bhaptics.general.menukey>
+	<bhaptics.general.menukey.tooltip>Taste zum Öffnen dieses Einstellungsmenüs.</bhaptics.general.menukey.tooltip>
+
+	<!-- Damage -->
+	<bhaptics.damage.damage>Schadensfeedback</bhaptics.damage.damage>
+	<bhaptics.damage.damage.tooltip>Aktiviert körperteilbezogenes haptisches Feedback, wenn dein Charakter Schaden erleidet.</bhaptics.damage.damage.tooltip>
+
+	<bhaptics.damage.minimumdamage>Mindestschaden</bhaptics.damage.minimumdamage>
+	<bhaptics.damage.minimumdamage.tooltip>Mindestschaden, der zum Auslösen eines haptischen Effekts erforderlich ist. Höhere Werte reduzieren übermäßiges Feedback bei geringem oder kontinuierlichem Schaden.</bhaptics.damage.minimumdamage.tooltip>
+
+	<bhaptics.damage.maximumintensitydamage>Schaden für maximale Intensität</bhaptics.damage.maximumintensitydamage>
+	<bhaptics.damage.maximumintensitydamage.tooltip>Schaden, der zum Erreichen der maximalen haptischen Intensität erforderlich ist. Niedrigere Werte erhöhen die Empfindlichkeit des Schadensfeedbacks.</bhaptics.damage.maximumintensitydamage.tooltip>
+
+	<!-- Combat -->
+	<bhaptics.combat.rangedrecoil>Fernwaffen-Rückstoß</bhaptics.combat.rangedrecoil>
+	<bhaptics.combat.rangedrecoil.tooltip>Aktiviert waffenspezifisches Rückstoßfeedback mit automatischer Erkennung der verwendeten Hand.</bhaptics.combat.rangedrecoil.tooltip>
+
+	<bhaptics.combat.meleerecoil>Nahkampf-Feedback</bhaptics.combat.meleerecoil>
+	<bhaptics.combat.meleerecoil.tooltip>Aktiviert haptisches Feedback beim Ausführen von Nahkampfangriffen.</bhaptics.combat.meleerecoil.tooltip>
+
+	<bhaptics.combat.explosion>Explosionen</bhaptics.combat.explosion>
+	<bhaptics.combat.explosion.tooltip>Aktiviert richtungsabhängiges haptisches Feedback bei Explosionen in der Nähe.</bhaptics.combat.explosion.tooltip>
+
+	<!-- Health -->
+	<bhaptics.health.heartbeat>Dynamischer Herzschlag</bhaptics.health.heartbeat>
+	<bhaptics.health.heartbeat.tooltip>Aktiviert dynamisches Herzschlagfeedback basierend auf dem Gesundheitszustand und Sauerstoffgehalt.</bhaptics.health.heartbeat.tooltip>
+
+	<bhaptics.health.healththreshold>Gesundheitsschwellenwert</bhaptics.health.healththreshold>
+	<bhaptics.health.healththreshold.tooltip>Gesundheitswert, unterhalb dessen das Herzschlagfeedback aktiviert wird. Ein Wert von 0,5 entspricht 50 % Gesundheit.</bhaptics.health.healththreshold.tooltip>
+
+	<bhaptics.health.oxygenthreshold>Sauerstoffschwellenwert</bhaptics.health.oxygenthreshold>
+	<bhaptics.health.oxygenthreshold.tooltip>Sauerstoffgehalt in Prozent, unterhalb dessen das Herzschlagfeedback aktiviert wird.</bhaptics.health.oxygenthreshold.tooltip>
+
+	<bhaptics.health.minimumbpm>Minimale Herzfrequenz (BPM)</bhaptics.health.minimumbpm>
+	<bhaptics.health.minimumbpm.tooltip>Minimale Herzfrequenz bei aktivem Herzschlagfeedback.</bhaptics.health.minimumbpm.tooltip>
+
+	<bhaptics.health.maximumbpm>Maximale Herzfrequenz (BPM)</bhaptics.health.maximumbpm>
+	<bhaptics.health.maximumbpm.tooltip>Maximale Herzfrequenz bei kritischem Gesundheitszustand oder starkem Sauerstoffmangel.</bhaptics.health.maximumbpm.tooltip>
+
+	<bhaptics.health.cpr>Wiederbelebung (HLW)</bhaptics.health.cpr>
+	<bhaptics.health.cpr.tooltip>Aktiviert haptisches Feedback, wenn dein Charakter eine Herz-Lungen-Wiederbelebung erhält oder selbst durchführt.</bhaptics.health.cpr.tooltip>
+
+	<bhaptics.health.deathheartbeat>Herzschlag beim Tod</bhaptics.health.deathheartbeat>
+	<bhaptics.health.deathheartbeat.tooltip>Spielt einen sich allmählich verlangsamenden Herzschlag ab, wenn dein Charakter stirbt.</bhaptics.health.deathheartbeat.tooltip>
+
+	<bhaptics.health.electricshock>Stromschlag</bhaptics.health.electricshock>
+	<bhaptics.health.electricshock.tooltip>Aktiviert haptisches Feedback, wenn dein Charakter einen Stromschlag erleidet.</bhaptics.health.electricshock.tooltip>
+
+	<bhaptics.health.fire>Feuer</bhaptics.health.fire>
+	<bhaptics.health.fire.tooltip>Aktiviert haptisches Feedback, wenn dein Charakter Feuer ausgesetzt ist.</bhaptics.health.fire.tooltip>
+</infotexts>

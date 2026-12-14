@@ -1,4 +1,4 @@
-﻿using Barotrauma;
+﻿using Microsoft.Xna.Framework;
 using tact_csharp2;
 
 namespace BarotraumabHaptics.Source.Managers
@@ -50,7 +50,7 @@ namespace BarotraumabHaptics.Source.Managers
             catch (Exception e)
             {
                 SetState(ConnectionState.Disconnected);
-                LuaCsLogger.LogError($"[bHaptics] Connection check failed: {e.Message}");
+                BarotraumabHaptics.DebugConsole.NewMessage($"Connection check failed: {e.Message}", Color.Red);
             }
         }
 
@@ -59,7 +59,7 @@ namespace BarotraumabHaptics.Source.Managers
             if (State == state)
                 return;
             ConnectionState prevState = State;
-            LuaCsLogger.LogMessage($"[bHaptics] Connection: {State} -> {state}");
+            BarotraumabHaptics.DebugConsole.NewMessage($"Connection: {State} -> {state}", Color.Blue);
             State = state;
             StateChanged?.Invoke(prevState, state);
         }
@@ -72,7 +72,7 @@ namespace BarotraumabHaptics.Source.Managers
             }
             catch (Exception ex)
             {
-                LuaCsLogger.LogError($"[bHaptics] Failed to shutdown bHaptics SDK2! Error: {ex.ToString()}");
+                BarotraumabHaptics.DebugConsole.NewMessage($"Failed to shutdown bHaptics SDK2! Error: {ex.ToString()}", Color.Red);
             }
             finally
             {

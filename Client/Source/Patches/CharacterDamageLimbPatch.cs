@@ -13,16 +13,16 @@ namespace BarotraumabHaptics.Source.Patches
         [HarmonyPostfix]
         private static void Postfix(Character __instance, Vector2 worldPosition, Limb hitLimb, AttackResult __result)
         {
-            if (!ConfigurationManager.DamageEnabled.Value)
+            if (!ConfigurationManager.Configuration.Damage.Damage.Enabled)
                 return;
 
             if (Character.Controlled == null || __instance != Character.Controlled || hitLimb == null || __result.Damage <= 0)
                 return;
 
-            if (HapticManager.ActiveExplosionCount > 0)
+            if (HapticManager.ActiveExplosionCount > 0 || HapticManager.ActiveElectricShockCount > 0)
                 return;
 
-            if (__result.Damage < ConfigurationManager.MinimumDamage.Value)
+            if (__result.Damage < ConfigurationManager.Configuration.Damage.MinimumDamage)
                 return;
 
             float relativeX = worldPosition.X - hitLimb.WorldPosition.X;
@@ -41,14 +41,13 @@ namespace BarotraumabHaptics.Source.Patches
             HapticManager.PlayEffect(GetEventId(damageEvent), GetEventIntensity(__result.Damage), 1f, angleAxis ? angleX : 0f, offsetY);
 
 #if DEBUG
-            LuaCsLogger.LogMessage(
-                $"[bHaptics] " +
+            BarotraumabHaptics.DebugConsole.NewMessage(
                 $"Damage_Event: {damageEvent} | " +
                 $"Limb: {hitLimb.type} | " +
                 $"Damage: {__result.Damage:F2} | " +
                 $"X: {relativeX:F2} | " +
                 $"Y: {relativeY:F2} | " +
-                $"Direction: {__instance.AnimController.Dir} | "
+                $"Direction: {__instance.AnimController.Dir} | ", Color.Purple
             );
 #endif
         }

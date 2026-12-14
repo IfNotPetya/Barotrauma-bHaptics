@@ -26,9 +26,9 @@ namespace BarotraumabHaptics.Source.Effects
             if (damage <= 0f)
                 return 0f;
 
-            float normalized = Math.Clamp(damage / ConfigurationManager.MaximumIntensityDamage.Value, 0f, 1f);
-            float intensity = Math.Clamp(MathF.Sqrt(normalized), 0.15f, 1f);
-            intensity += ConfigurationManager.DamageIntensity.Value;
+            float normalized = Math.Clamp(damage / ConfigurationManager.Configuration.Damage.MaximumIntensityDamage, 0f, 1f);
+            float intensity = Math.Clamp(MathF.Sqrt(normalized), 0.1f, 1f);
+            intensity *= ConfigurationManager.Configuration.Damage.Damage.Intensity;
             return intensity;
         }
 

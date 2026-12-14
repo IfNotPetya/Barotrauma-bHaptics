@@ -29,7 +29,7 @@ jobs:
           dotnet-version: '8.0.x'
 
       - name: Restore dependencies
-        run: dotnet restore BarotraumabHaptics.sln -p:Platform=x64
+        run: dotnet restore BarotraumabHaptics.sln
 
       - name: Build solution
         shell: pwsh
@@ -39,30 +39,36 @@ jobs:
           dotnet build BarotraumabHaptics.sln `
             --configuration Release `
             --no-restore `
-            -p:Platform=x64 `
             "-p:ModDeployDir=${{ github.workspace }}/dist/"
 
       - name: Validate mod files
         shell: pwsh
         run: |
+          $modDir = "dist/BarotraumabHaptics"
+
           $requiredFiles = @(
-            "dist/filelist.xml",
-            "dist/ModConfig.xml",
-            "dist/bin/Client/Windows/BarotraumabHaptics.dll",
-            "dist/bin/Client/Windows/BarotraumabHaptics.deps.json",
-            "dist/Dependencies/tact-csharp2.dll"
+              "$modDir/filelist.xml",
+              "$modDir/PluginInfo.xml",
+              "$modDir/Windows/Client/BarotraumabHaptics.dll",
+              "$modDir/Windows/Client/BarotraumabHaptics.deps.json",
+              "$modDir/Windows/Client/tact-csharp2.dll",
+              "$modDir/Windows/Client/bhaptics_library.dll",
+              "$modDir/Content/Texts/English.xml",
+              "$modDir/Content/Texts/German.xml"
           )
 
           foreach ($file in $requiredFiles) {
-            if (!(Test-Path $file -PathType Leaf)) {
-              throw "Required file missing: $file"
-            }
+              if (!(Test-Path $file -PathType Leaf)) {
+                  throw "Required file missing: $file"
+              }
 
-            Write-Host "[OK] $file"
+              Write-Host "[OK] $file"
           }
 
-          [xml]$filelist = Get-Content "dist/filelist.xml" -Raw
-          [xml]$modConfig = Get-Content "dist/ModConfig.xml" -Raw
+          [xml]$filelist = Get-Content "$modDir/filelist.xml" -Raw
+          [xml]$pluginInfo = Get-Content "$modDir/PluginInfo.xml" -Raw
+          [xml]$english = Get-Content "$modDir/Content/Texts/English.xml" -Raw
+          [xml]$german = Get-Content "$modDir/Content/Texts/German.xml" -Raw
 
           Write-Host "Mod validation successful!"
           

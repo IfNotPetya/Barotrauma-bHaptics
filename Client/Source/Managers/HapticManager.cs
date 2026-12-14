@@ -1,4 +1,4 @@
-﻿using Barotrauma;
+﻿using Microsoft.Xna.Framework;
 using tact_csharp2;
 
 namespace BarotraumabHaptics.Source.Managers
@@ -8,17 +8,17 @@ namespace BarotraumabHaptics.Source.Managers
         public static bool CanPlayEffect => ConnectionManager.IsConnected;
 
         public static int ActiveExplosionCount { get; set; }
-        public static int ActiveTurretLaunchCount { get; set; }
+        public static int ActiveElectricShockCount { get; set; }
 
         public static int PlayEffect(string eventId, float intensity = 1f, float duration = 1f, float angleX = 0f, float offsetY = 0f)
         {
             if (!CanPlayEffect)
                 return -1;
 
-            if (!ConfigurationManager.IsInitialized || !ConfigurationManager.Enabled.Value)
+            if (!ConfigurationManager.IsInitialized || !ConfigurationManager.Configuration.General.Enabled)
                 return -1;
 
-            intensity = Math.Clamp(intensity * ConfigurationManager.GlobalIntensity.Value, 0f, 1f);
+            intensity = Math.Clamp(intensity * ConfigurationManager.Configuration.General.GlobalIntensity, 0f, 1f);
              
             try
             {
@@ -26,15 +26,17 @@ namespace BarotraumabHaptics.Source.Managers
             }
             catch(Exception e)
             {
-                LuaCsLogger.LogError($"[bHaptics] Playback failed: {e.Message}");
+                BarotraumabHaptics.DebugConsole.NewMessage($"Playback failed: {e.Message}", Color.Red);
                 return -1;
             }
         }
 
+        public static bool IsEffectPlaying(string eventId) => BhapticsSDK2Wrapper.isPlayingByEventId(eventId);
+
         public static void Reset()
         {
             ActiveExplosionCount = 0;
-            ActiveTurretLaunchCount = 0;
+            ActiveElectricShockCount = 0;
         }
     }
 }
