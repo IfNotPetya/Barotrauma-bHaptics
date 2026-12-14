@@ -58,6 +58,7 @@ All notable changes to Barotrauma bHaptics will be documented here.
 - Incorrect damage intensity calculation caused by additive instead of multiplicative intensity scaling.
 - Unintended explosion feedback when firing handheld weapons and submarine turrets.
 - Repeated plugin approval prompts when launching Barotrauma.
+- Fixed CI/CD build and artifact validation to support the new native plugin architecture and deployment structure.
 
 ### Removed
 - LuaCs dependency.
