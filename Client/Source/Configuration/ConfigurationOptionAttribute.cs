@@ -14,7 +14,9 @@
 
         public bool Hidden { get; set; } = false;
 
-        public ConfigurationOptionAttribute(string translationKey, float minValue = 0.0f, float maxValue = 1.0f, float stepValue = 1.0f, string valueFormat = "F0", int order = 0, bool hidden = false)
+        public bool Validate { get; set; } = true;
+
+        public ConfigurationOptionAttribute(string translationKey, float minValue = 0.0f, float maxValue = 1.0f, float stepValue = 1.0f, string valueFormat = "F0", int order = 0, bool hidden = false, bool validate = true)
         {
             TranslationKey = translationKey;
             MinValue = minValue;
@@ -23,6 +25,7 @@
             ValueFormat = valueFormat;
             Order = order;
             Hidden = hidden;
+            Validate = validate;
         }
     }
 }

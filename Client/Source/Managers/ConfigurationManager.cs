@@ -1,5 +1,8 @@
-﻿using BarotraumabHaptics.Source.Configuration;
+﻿using Barotrauma;
+using BarotraumabHaptics.Source.Configuration;
+using BarotraumabHaptics.Source.GUI;
 using Microsoft.Xna.Framework;
+using System.Reflection;
 using System.Text.Json;
 
 namespace BarotraumabHaptics.Source.Managers
@@ -49,14 +52,22 @@ namespace BarotraumabHaptics.Source.Managers
             }
         }
 
-        public static bool Save()
+        public static bool Save(ModConfiguration? configuration = null)
         {
-            if (Configuration == null)
+            configuration ??= Configuration;
+
+            if (configuration == null)
                 return false;
+
+            if (!Validate(configuration))
+            {
+                ConfigurationMenu.SetStatus(TextManager.Get("bhaptics.validation.failed"), Color.Red);
+                return false;
+            }
 
             try
             {
-                File.WriteAllText(configFileTmp, JsonSerializer.Serialize(Configuration));
+                File.WriteAllText(configFileTmp, JsonSerializer.Serialize(configuration));
             }
             catch (Exception ex)
             {
@@ -70,6 +81,7 @@ namespace BarotraumabHaptics.Source.Managers
                     File.Replace(configFileTmp, configFile, configFileBackup);
                 else
                     File.Move(configFileTmp, configFile);
+                Configuration = configuration;
                 return true;
             }
             catch(Exception ex)
@@ -90,6 +102,13 @@ namespace BarotraumabHaptics.Source.Managers
                     BarotraumabHaptics.DebugConsole.NewMessage("Failed to load configuration file! configuration content was null!", Color.Red);
                     return false;
                 }
+
+                if (!Validate(loadedConfiguration))
+                {
+                    BarotraumabHaptics.DebugConsole.NewMessage("Failed to validate configuration!", Color.Red);
+                    return false;
+                }
+
                 Configuration = loadedConfiguration;
                 return true;
             }
@@ -98,6 +117,42 @@ namespace BarotraumabHaptics.Source.Managers
                 BarotraumabHaptics.DebugConsole.NewMessage($"Failed to load configurations. Error: {ex.ToString()}", Color.Red);
                 return false;
             }
+        }
+
+        public static ModConfiguration? CreateCopy()
+        {
+            try
+            {
+                string currentConfiguration = JsonSerializer.Serialize(Configuration);
+                return JsonSerializer.Deserialize<ModConfiguration>(currentConfiguration);
+            }
+            catch (Exception ex)
+            {
+                BarotraumabHaptics.DebugConsole.NewMessage($"Failed to create a copy of configuration values. Error {ex.ToString()}", Color.Red);
+                return null;
+            }
+        }
+
+        public static bool Validate(ModConfiguration configuration)
+        {
+            if (configuration == null)
+                return false;
+
+            if (configuration.General == null || !ValidateSetting(configuration.General))
+                return false;
+            if (configuration.Damage == null || !ValidateSetting(configuration.Damage))
+                return false;
+            if (configuration.Combat == null || !ValidateSetting(configuration.Combat))
+                return false;
+            if (configuration.Health == null || !ValidateSetting(configuration.Health))
+                return false;
+
+            if (configuration.Damage.MinimumDamage >= configuration.Damage.MaximumIntensityDamage)
+                return false;
+            if (configuration.Health.MinimumBPM > configuration.Health.MaximumBPM)
+                return false;
+
+            return true;
         }
 
         public static bool ResetToDefaults()
@@ -121,6 +176,43 @@ namespace BarotraumabHaptics.Source.Managers
             if (!Save())
                 BarotraumabHaptics.DebugConsole.NewMessage("Failed to save configuration file!", Color.Red);
             IsInitialized = false;
+        }
+
+        private static bool ValidateSetting(object configuration)
+        {
+            Type type = configuration.GetType();
+            foreach (var property in type.GetProperties())
+            {
+                ConfigurationOptionAttribute? attribute = property.GetCustomAttribute<ConfigurationOptionAttribute>();
+                if (attribute == null || !attribute.Validate)
+                    continue;
+
+                if (property.PropertyType == typeof(float))
+                {
+                    if (!ValidateFloat((float)property.GetValue(configuration)!, attribute.MinValue, attribute.MaxValue))
+                        return false;
+                }
+                else if (property.PropertyType == typeof(FeedbackSettings))
+                {
+                    FeedbackSettings setting = (FeedbackSettings)property.GetValue(configuration)!;
+                    if (setting == null)
+                        return false;
+                    if (!ValidateFloat(setting.Intensity, attribute.MinValue, attribute.MaxValue))
+                        return false;
+                }
+            }
+            return true;
+        }
+
+        private static bool ValidateFloat(float value, float min, float max)
+        {
+            if (!float.IsFinite(value))
+                return false;
+            if (value > max)
+                return false;
+            if (value < min)
+                return false;
+            return true;
         }
     }
 }

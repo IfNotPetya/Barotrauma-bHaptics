@@ -36,6 +36,10 @@ Starting with v0.2.0, the mod uses the official Barotrauma Plugin API instead of
 - Automatic initialization directly from the main menu
 - Custom JSON-based configuration system
 - Automatic configuration backups
+- Native configuration menu with English and German localization
+- Individual feedback toggles, intensity sliders and localized tooltips
+- Customizable menu keybind
+- Configuration validation and Save, Cancel and Reset actions
 
 ## Supported devices
 
@@ -81,26 +85,42 @@ The plugin initializes directly from the main menu. Joining a game or manually r
 
 ## Configuration
 
-Starting with v0.2.0, the mod uses its own JSON-based configuration system.
+Starting with v0.2.0, the mod includes a native configuration menu backed by its own JSON-based configuration system. No manual file editing is required for normal use.
+
+### In-game configuration menu
+
+Press **F9** (default) to open the configuration menu from the main menu or during gameplay. The menu keybind can be changed under General.
+
+| Category | Available settings |
+|---|---|
+| General | Enable or disable bHaptics, startup feedback, global intensity and menu keybind. |
+| Damage | Damage feedback, intensity, minimum damage and full intensity damage threshold. |
+| Combat | Ranged weapon recoil, melee weapon feedback and explosions. |
+| Health | Dynamic heartbeat, health and oxygen thresholds, minimum and maximum heart rate, CPR, death heartbeat, electric shock and fire feedback. |
+
+Individual effects can be enabled or disabled, and their intensity can be adjusted. Intensity sliders are disabled when their corresponding feedback is disabled, without losing the configured intensity.
+
+If the feedback feels too strong or distracting, reduce the global intensity instead of adjusting every effect individually.
+
+The menu supports English and German through Barotrauma's localization system. Hover over configuration options to view their tooltips.
+
+### Saving and resetting settings
+
+- **Save:** Validates the edited configuration, saves it and applies the changes. The menu closes and a confirmation dialog appears after a successful save.
+- **Cancel:** Closes the menu and discards unsaved changes.
+- **Reset:** Restores default values in the menu. Click Save to apply them permanently, or Cancel to discard the reset.
+
+Closing the menu using its keybind also discards unsaved changes. Invalid configurations are rejected, and a status message appears in the footer so the settings can be corrected without closing the menu.
+
+### Configuration files
 
 The configuration is automatically created on the first launch and stored in:
 
 `Data/Mods/Barotrauma bHaptics/config.json`
 
-The configuration is divided into several categories:
+The configuration system validates values when loading and saving, uses temporary files when saving and automatically creates a backup of the previous configuration. Changes are applied only after a successful save.
 
-- General
-- Damage
-- Combat
-- Health
-
-Individual effects can be enabled or disabled, and their intensity can be adjusted. Certain gameplay-related thresholds can also be configured.
-
-If the feedback feels too strong or distracting, you can reduce the global intensity instead of adjusting every effect individually.
-
-The configuration system uses temporary files when saving and automatically creates a backup of the previous configuration.
-
-A custom in-game configuration menu is currently under development.
+For manual recovery or troubleshooting, see the [Troubleshooting Guide](TROUBLESHOOTING.md#5-configuration-issues).
 
 ### Upgrading from v0.1.0
 
@@ -139,7 +159,7 @@ The project uses .NET 8, the official Barotrauma Plugin API and Visual Studio.
 The project is divided into two main components:
 
 - **Client** — Plugin implementation, haptic feedback, configuration and game integration.
-- **Assets** — Content package definitions and SDK dependencies.
+- **Assets** — Content package definitions, localization files and SDK dependencies.
 
 General build and deployment settings are managed through `Build.props`.
 

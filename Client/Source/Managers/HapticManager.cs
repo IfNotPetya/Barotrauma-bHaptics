@@ -1,5 +1,4 @@
-﻿using Barotrauma;
-using Microsoft.Xna.Framework;
+﻿using Microsoft.Xna.Framework;
 using tact_csharp2;
 
 namespace BarotraumabHaptics.Source.Managers

@@ -1,5 +1,26 @@
 ﻿<?xml version="1.0" encoding="UTF-8"?>
 <infotexts language="English" nowhitespace="false" translatedname="English">
+	<!-- Others -->
+	<bhaptics.pressanybutton>Press any buttons...</bhaptics.pressanybutton>
+	
+	<!-- Buttons -->
+	<bhaptics.buttons.reset>Reset</bhaptics.buttons.reset>
+	<bhaptics.buttons.cancel>Cancel</bhaptics.buttons.cancel>
+	<bhaptics.buttons.save>Save</bhaptics.buttons.save>
+	
+	<!-- Categories -->
+	<bhaptics.categories.general>General</bhaptics.categories.general>
+	<bhaptics.categories.damage>Damage</bhaptics.categories.damage>
+	<bhaptics.categories.combat>Combat</bhaptics.categories.combat>
+	<bhaptics.categories.health>Health</bhaptics.categories.health>
+	
+	<!-- Validation -->
+	<bhaptics.validation.saved.title>Configuration saved!</bhaptics.validation.saved.title>
+	<bhaptics.validation.saved.desc>The configuration was saved successfully.</bhaptics.validation.saved.desc>
+	<bhaptics.validation.failed>Configuration invalid!</bhaptics.validation.failed>
+	<bhaptics.validation.reset>Configuration reset!</bhaptics.validation.reset>
+	
+	<!-- General -->
 	<bhaptics.general.enabled>Enable bHaptics</bhaptics.general.enabled>
 	<bhaptics.general.enabled.tooltip>Enable or disable all bHaptics feedback.</bhaptics.general.enabled.tooltip>
 

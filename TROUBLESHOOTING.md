@@ -51,7 +51,7 @@ Do not manually copy SDK libraries into the Barotrauma installation directory. A
 - Make sure bHaptics Player is running.
 - Restart bHaptics Player if necessary.
 - Allow the plugin to establish a connection.
-- Make sure Barotrauma bHaptics is enabled in its configuration.
+- Open the configuration menu (F9 by default) and make sure Barotrauma bHaptics is enabled under General.
 
 Barotrauma bHaptics automatically checks the connection approximately once per second while its connection update logic is active.
 
@@ -73,7 +73,7 @@ If your devices do not work in bHaptics Player itself, the issue is most likely 
 
 ## 4. No haptic feedback
 
-If your devices are connected but you do not receive feedback:
+If your devices are connected but you do not receive feedback, open the configuration menu using F9 (default) and check the following:
 
 - Make sure the plugin is enabled in its configuration.
 - Make sure the global intensity is greater than zero.
@@ -82,13 +82,15 @@ If your devices are connected but you do not receive feedback:
 - Make sure you are controlling a character in an active game session when testing gameplay-related effects.
 - Check the in-game console for playback errors.
 
+Click Save after changing settings. Unsaved changes are not applied.
+
 Startup feedback can also be disabled individually in the configuration.
 
 Unlike gameplay-related effects, startup feedback can be triggered directly from the main menu.
 
 ## 5. Configuration issues
 
-Starting with v0.2.0, Barotrauma bHaptics uses a custom JSON-based configuration system.
+Starting with v0.2.0, Barotrauma bHaptics uses a custom JSON-based configuration system with a native configuration menu. Press F9 (default) to open the menu from the main menu or during gameplay.
 
 Configuration files are stored in the following directory, relative to the Barotrauma installation:
 
@@ -100,10 +102,51 @@ Configuration files are stored in the following directory, relative to the Barot
 | `config.json.backup` | Backup of the previous configuration, created when replacing an existing configuration file. |
 | `config.json.tmp` | Temporary file used during configuration saving. |
 
+### The configuration menu does not open
+
+- Make sure the plugin is enabled and has initialized successfully.
+- Press F9, or the custom menu keybind if you have changed it.
+- Check the debug console (F3) for initialization or configuration errors.
+- If you cannot remember your custom keybind, close the game and restore a previous configuration or reset the configuration manually as described below.
+
+### Configuration cannot be saved
+
+If the menu displays `Configuration invalid!`, check the configured values before trying to save again.
+
+In particular:
+
+- Minimum Damage must be lower than Full Intensity Damage.
+- Minimum Heart Rate must not be higher than Maximum Heart Rate.
+- Intensity and threshold values must remain within their supported ranges.
+
+If saving fails even with valid values, check the debug console for validation or file-writing errors and make sure the configuration directory is writable.
+
+The menu remains open after a failed save, and the active configuration is not replaced. Correct the settings and click Save again.
+
+### Changes are not applied or do not persist
+
+- Click Save to apply and store your changes.
+- Cancel and closing the menu using its keybind discard unsaved changes.
+- Reset restores default values in the menu only. Click Save to apply the reset permanently.
+- A successful save closes the menu and displays a confirmation dialog.
+
+### An intensity slider is disabled
+
+Enable the corresponding feedback option using its checkbox. Disabling an effect also disables its intensity slider, but preserves the configured intensity.
+
+### Resetting through the configuration menu
+
+1. Open the configuration menu using F9 or your custom keybind.
+2. Click Reset to restore all default settings.
+3. Click Save to apply the defaults permanently, or Cancel to keep your previous settings.
+
+If the plugin cannot initialize or the menu cannot be opened, use the manual recovery instructions below.
+
 ### Configuration fails to load
 
 - Check the in-game console for configuration errors.
 - Make sure the configuration file contains valid JSON.
+- Make sure configuration categories and feedback settings are not null and that numeric values satisfy their supported ranges and relationships.
 - Make sure Barotrauma has permission to read and write the configuration directory.
 
 If the configuration cannot be initialized, the plugin will not start.
@@ -177,13 +220,15 @@ If the plugin stops working after an update:
 
 Open the in-game debug console by pressing F3.
 
-Look for messages containing `[BarotraumabHaptics]` or `[bHaptics]`.
+Look for messages containing `[BarotraumabHaptics]` or `[Barotrauma bHaptics]`. Older versions may also use `[bHaptics]`.
 
 A successful initialization should include messages similar to:
 
-- `[bHaptics] Configuration initialized.`
-- `[bHaptics] Barotrauma bHaptics Integration loaded successfully`
-- `[bHaptics] Connection: Uninitialized -> Connected`
+- `Configuration initialized.`
+- `Barotrauma bHaptics Integration loaded successfully`
+- `Connection: Uninitialized -> Connected`
+
+The exact log prefix may vary. Configuration validation failures may be logged as `Failed to validate configuration!`.
 
 Common connection states:
 

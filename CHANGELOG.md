@@ -21,6 +21,13 @@ All notable changes to Barotrauma bHaptics will be documented here.
 - Added localized tooltips describing individual settings.
 - Added configurable minimum and maximum heart rate values.
 - Added automatic disabling of intensity sliders when their associated feedback is disabled.
+- Added Save, Cancel and Reset functionality to the configuration menu.
+- Added independent configuration editing through deep copies.
+- Added configurable keybinding for opening the configuration menu.
+- Added interactive keybinding assignment.
+- Added configuration validation for individual values and dependent settings.
+- Added localized status messages for invalid configurations and configuration resets.
+- Added a confirmation dialog after successfully saving the configuration.
 
 ### Changed
 - Migrated from LuaCs to the native Barotrauma Plugin API.
@@ -38,6 +45,14 @@ All notable changes to Barotrauma bHaptics will be documented here.
 - Improved configuration accessibility through a native graphical interface.
 - Unified the layout of configuration controls for a consistent user experience.
 - Updated the build and deployment process to include localization files.
+- Configuration changes are now applied only after successfully saving.
+- Improved configuration saving and loading through centralized validation.
+- Unified configuration saving into a single reusable method.
+- Improved the alignment and consistency of dynamically generated configuration controls.
+- Refactored configuration menu generation and refresh logic.
+- Separated configuration validation from GUI generation.
+- Extended localization to include category names, action buttons and status messages.
+- Updated README and troubleshooting documentation to reflect the completed configuration system.
 
 ### Fixed
 - Incorrect damage intensity calculation caused by additive instead of multiplicative intensity scaling.

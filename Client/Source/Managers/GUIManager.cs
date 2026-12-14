@@ -2,8 +2,6 @@
 using BarotraumabHaptics.Source.Configuration;
 using Microsoft.Xna.Framework;
 using System.Reflection;
-using System.Transactions;
-using static AssemblyInfo;
 
 namespace BarotraumabHaptics.Source.Managers
 {
@@ -133,6 +131,19 @@ namespace BarotraumabHaptics.Source.Managers
             tickBox.Selected = (bool)property.GetValue(configuration)!;
             tickBox.OnSelected = (GUITickBox obj) => {
                 property.SetValue(configuration, obj.Selected);
+                return true;
+            };
+        }
+
+        public static void CreateKeybindSetting(RectTransform parent, string text, LocalizedString tooltip, PropertyInfo property, object configuration)
+        {
+            GUILayoutGroup settingRow = CreateSettingRow(parent);
+            GUITextBlock textBock = CreateTextBlock(new Vector2(0.58f, 1f), settingRow.RectTransform, Anchor.CenterLeft, text: text, tooltip: tooltip);
+            GUIButton button = CreateButton(new Vector2(0.40f, 0.85f), settingRow.RectTransform, property.GetValue(configuration)!.ToString()!, style: "GUIButtonRound");
+            button.OnClicked = (b, _) =>
+            {
+                button.Text = TextManager.Get("bhaptics.pressanybutton");
+                BarotraumabHaptics.CapturingKeyButton = b;
                 return true;
             };
         }

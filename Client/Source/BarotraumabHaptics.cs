@@ -24,6 +24,9 @@ namespace BarotraumabHaptics
 
         private readonly string bHaptics_applicationKey = "6b17d09064e0f1a748ba1484";
 
+        public static GUIButton? CapturingKeyButton;
+        public static bool IsCapturingKey => CapturingKeyButton != null;
+
         public void Init()
         {
             if (!ConfigurationManager.Initialize())
@@ -87,8 +90,26 @@ namespace BarotraumabHaptics
 
         public void OnUpdate(float deltaTime)
         {
-            if (ConfigurationManager.IsInitialized && PlayerInput.KeyHit(ConfigurationManager.Configuration.General.MenuKey))
+            if (ConfigurationManager.IsInitialized && !IsCapturingKey && PlayerInput.KeyHit(ConfigurationManager.Configuration.General.MenuKey))
                 ConfigurationMenu.Toggle();
+
+            if(IsCapturingKey)
+            {
+                foreach (Keys key in PlayerInput.GetKeyboardState.GetPressedKeys())
+                {
+                    if (PlayerInput.KeyHit(key))
+                    {
+                        if (ConfigurationMenu.configuration == null || CapturingKeyButton == null)
+                        {
+                            CapturingKeyButton = null;
+                            break;
+                        }
+                        ConfigurationMenu.configuration.General.MenuKey = key;
+                        CapturingKeyButton.Text = key.ToString();
+                        CapturingKeyButton = null;
+                    }
+                }
+            }
 
             if (ConfigurationMenu.frame != null && ConfigurationMenu.HasOpen())
                 ConfigurationMenu.frame.AddToGUIUpdateList(order: 1);
@@ -141,6 +162,7 @@ namespace BarotraumabHaptics
             ConfigurationManager.Dispose();
             HealthManager.Reset();
             HapticManager.Reset();
+            CapturingKeyButton = null;
         }
 
         private void OnConnectionStateChanged(ConnectionManager.ConnectionState prevState, ConnectionManager.ConnectionState newState)
