@@ -27,7 +27,7 @@
 
   <ItemGroup>
     <PackageReference Include="Barotrauma.ReferenceAssemblies.Libraries" Version="*" />
-    <PackageReference Include="HarmonyX" Version="2.16.0" />
+    <PackageReference Include="HarmonyX" Version="2.16.1" />
   </ItemGroup>
 
     <ItemGroup>
