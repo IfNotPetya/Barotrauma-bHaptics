@@ -146,10 +146,18 @@ namespace BarotraumabHaptics.Source.Managers
                 return false;
             if (configuration.Health == null || !ValidateSetting(configuration.Health))
                 return false;
+            if (configuration.Tools == null || !ValidateSetting(configuration.Tools))
+                return false;
+            if (configuration.Environment == null || !ValidateSetting(configuration.Environment))
+                return false;
 
             if (configuration.Damage.MinimumDamage >= configuration.Damage.MaximumIntensityDamage)
                 return false;
             if (configuration.Health.MinimumBPM > configuration.Health.MaximumBPM)
+                return false;
+            if (configuration.Environment.MinimumImpactForce > configuration.Environment.MaximumIntensityForce)
+                return false;
+            if (configuration.Environment.MinimumCrushDamage > configuration.Environment.MaximumIntensityCrushDamage)
                 return false;
 
             return true;
