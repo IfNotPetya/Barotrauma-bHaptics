@@ -10,6 +10,6 @@
   
   <!-- May be removed soon until .NET 10 -->
   <ItemGroup>
-	<PackageReference Include="System.Collections.Immutable" Version="9.0.0" />
+	<PackageReference Include="System.Collections.Immutable" Version="11.0.1" />
   </ItemGroup>
 </Project>
