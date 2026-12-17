@@ -80,4 +80,39 @@
 
 	<bhaptics.health.fire>Feuer</bhaptics.health.fire>
 	<bhaptics.health.fire.tooltip>Aktiviert haptisches Feedback, wenn dein Charakter Feuer ausgesetzt ist.</bhaptics.health.fire.tooltip>
+
+	<!-- Tools -->
+	<bhaptics.tools.weldingtool>Schweißgerät</bhaptics.tools.weldingtool>
+	<bhaptics.tools.weldingtool.tooltip>Aktiviere haptisches Feedback, wenn dein Charakter ein Schweißgerät benutzt.</bhaptics.tools.weldingtool.tooltip>
+
+	<bhaptics.tools.plasmacutter>Plasmaschneider</bhaptics.tools.plasmacutter>
+	<bhaptics.tools.plasmacutter.tooltip>Aktiviere haptisches Feedback, wenn dein Charakter einen Plasmaschneider benutzt.</bhaptics.tools.plasmacutter.tooltip>
+
+	<bhaptics.tools.fireextinguisher>Feuerlöscher</bhaptics.tools.fireextinguisher>
+	<bhaptics.tools.fireextinguisher.tooltip>Aktiviere haptisches Feedback, wenn dein Charakter einen Feuerlöscher benutzt.</bhaptics.tools.fireextinguisher.tooltip>
+
+	<bhaptics.tools.wateringcan>Gießkanne</bhaptics.tools.wateringcan>
+	<bhaptics.tools.wateringcan.tooltip>Aktiviere haptisches Feedback, wenn dein Charakter einen Gießkanne benutzt.</bhaptics.tools.wateringcan.tooltip>
+
+	<!-- Environment -->
+	<bhaptics.environment.submarinecollision>U-Boot-Kollision</bhaptics.environment.submarinecollision>
+	<bhaptics.environment.submarinecollision.tooltip>Aktiviert haptisches Feedback, wenn das U-Boot, in dem du dich befindest, mit seiner Umgebung kollidiert.</bhaptics.environment.submarinecollision.tooltip>
+
+	<bhaptics.environment.minimumimpactforce>Minimale Aufprallstärke</bhaptics.environment.minimumimpactforce>
+	<bhaptics.environment.minimumimpactforce.tooltip>Erforderliche Mindestaufprallstärke zum Auslösen von haptischem Feedback. Höhere Werte verhindern Feedback bei leichten Kollisionen.</bhaptics.environment.minimumimpactforce.tooltip>
+
+	<bhaptics.environment.maximumintensityforce>Aufprallstärke für volle Intensität</bhaptics.environment.maximumintensityforce>
+	<bhaptics.environment.maximumintensityforce.tooltip>Erforderliche Aufprallstärke zum Erreichen der maximalen haptischen Intensität. Niedrigere Werte machen das Kollisionsfeedback empfindlicher.</bhaptics.environment.maximumintensityforce.tooltip>
+
+	<bhaptics.environment.waterpressure>Wasserdruck</bhaptics.environment.waterpressure>
+	<bhaptics.environment.waterpressure.tooltip>Aktiviert dynamisches haptisches Feedback, wenn dein Charakter ohne ausreichenden Druckschutz gefährlichem Wasserdruck ausgesetzt ist. Die Intensität steigt mit zunehmender Druckbelastung.</bhaptics.environment.waterpressure.tooltip>
+
+	<bhaptics.environment.submarinecrush>Tiefendruckschaden</bhaptics.environment.submarinecrush>
+	<bhaptics.environment.submarinecrush.tooltip>Aktiviert haptisches Feedback, wenn dein U-Boot durch übermäßigen Wasserdruck strukturellen Schaden erleidet.</bhaptics.environment.submarinecrush.tooltip>
+
+	<bhaptics.environment.minimumcrushdamage>Minimaler Tiefendruckschaden</bhaptics.environment.minimumcrushdamage>
+	<bhaptics.environment.minimumcrushdamage.tooltip>Minimaler durch Wasserdruck verursachter Strukturschaden, der erforderlich ist, um haptisches Feedback auszulösen. Höhere Werte reduzieren das Feedback bei geringfügigen Strukturschäden.</bhaptics.environment.minimumcrushdamage.tooltip>
+
+	<bhaptics.environment.maximumintensitycrushdamage>Tiefendruckschaden bei voller Intensität</bhaptics.environment.maximumintensitycrushdamage>
+	<bhaptics.environment.maximumintensitycrushdamage.tooltip>Durch Wasserdruck verursachter Strukturschaden, der erforderlich ist, um die maximale haptische Intensität zu erreichen. Niedrigere Werte machen das Feedback empfindlicher.</bhaptics.environment.maximumintensitycrushdamage.tooltip>
 </infotexts>

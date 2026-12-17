@@ -118,6 +118,7 @@ namespace BarotraumabHaptics
                 return;
 
             HealthManager.Update(deltaTime);
+            HealthManager.UpdateWaterPressure();
 
             if (_connectionTimer == null || _connectionTimer.ElapsedMilliseconds < 1000)
                 return;
@@ -126,6 +127,7 @@ namespace BarotraumabHaptics
 
             ConnectionManager.Refresh();
             DeviceManager.Refresh();
+            HapticManager.Refresh();
         }
 
         public void Dispose()

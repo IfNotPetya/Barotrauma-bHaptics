@@ -12,7 +12,9 @@ namespace BarotraumabHaptics.Source.GUI
             General,
             Damage,
             Combat,
-            Health
+            Health,
+            Tools,
+            Environment
         }
 
         private static bool IsOpened = false;
@@ -89,6 +91,8 @@ namespace BarotraumabHaptics.Source.GUI
             CategoryButtons.Add(ConfigurationCategory.Damage, GUIManager.CreateButton(new Vector2(1f, 0.08f), navigationGroup.RectTransform, TextManager.Get("bhaptics.categories.damage"), Alignment.Center, "GUIButtonRound"));
             CategoryButtons.Add(ConfigurationCategory.Combat, GUIManager.CreateButton(new Vector2(1f, 0.08f), navigationGroup.RectTransform, TextManager.Get("bhaptics.categories.combat"), Alignment.Center, "GUIButtonRound"));
             CategoryButtons.Add(ConfigurationCategory.Health, GUIManager.CreateButton(new Vector2(1f, 0.08f), navigationGroup.RectTransform, TextManager.Get("bhaptics.categories.health"), Alignment.Center, "GUIButtonRound"));
+            CategoryButtons.Add(ConfigurationCategory.Tools, GUIManager.CreateButton(new Vector2(1f, 0.08f), navigationGroup.RectTransform, TextManager.Get("bhaptics.categories.tools"), Alignment.Center, "GUIBUttonRound"));
+            CategoryButtons.Add(ConfigurationCategory.Environment, GUIManager.CreateButton(new Vector2(1f, 0.08f), navigationGroup.RectTransform, TextManager.Get("bhaptics.categories.environment"), Alignment.Center, "GUIBUttonRound"));
 
             foreach (var button in CategoryButtons)
                 button.Value.OnClicked = (_, _) => SelectCategory(button.Key);
@@ -99,16 +103,22 @@ namespace BarotraumabHaptics.Source.GUI
             GUIFrame damageContentFrame = GUIManager.CreateFrame(new Vector2(0.95f, 0.95f), content.RectTransform, Anchor.Center, null, Color.Transparent);
             GUIFrame combatContentFrame = GUIManager.CreateFrame(new Vector2(0.95f, 0.95f), content.RectTransform, Anchor.Center, null, Color.Transparent);
             GUIFrame healthContentFrame = GUIManager.CreateFrame(new Vector2(0.95f, 0.95f), content.RectTransform, Anchor.Center, null, Color.Transparent);
+            GUIFrame toolsContentFrame = GUIManager.CreateFrame(new Vector2(0.95f, 0.95f), content.RectTransform, Anchor.Center, null, Color.Transparent);
+            GUIFrame environmentContentFrame = GUIManager.CreateFrame(new Vector2(0.95f, 0.95f), content.RectTransform, Anchor.Center, null, Color.Transparent);
 
             CategoryContents.Add(ConfigurationCategory.General, GUIManager.CreateLayoutGroup(new Vector2(0.95f, 0.95f), generalContentFrame.RectTransform, Anchor.Center, false, Anchor.TopCenter, 0.015f));
             CategoryContents.Add(ConfigurationCategory.Damage, GUIManager.CreateLayoutGroup(new Vector2(0.95f, 0.95f), damageContentFrame.RectTransform, Anchor.Center, false, Anchor.TopCenter, 0.015f));
             CategoryContents.Add(ConfigurationCategory.Combat, GUIManager.CreateLayoutGroup(new Vector2(0.95f, 0.95f), combatContentFrame.RectTransform, Anchor.Center, false, Anchor.TopCenter, 0.015f));
             CategoryContents.Add(ConfigurationCategory.Health, GUIManager.CreateLayoutGroup(new Vector2(0.95f, 0.95f), healthContentFrame.RectTransform, Anchor.Center, false, Anchor.TopCenter, 0.015f));
+            CategoryContents.Add(ConfigurationCategory.Tools, GUIManager.CreateLayoutGroup(new Vector2(0.95f, 0.95f), toolsContentFrame.RectTransform, Anchor.Center, false, Anchor.TopCenter, 0.015f));
+            CategoryContents.Add(ConfigurationCategory.Environment, GUIManager.CreateLayoutGroup(new Vector2(0.95f, 0.95f), environmentContentFrame.RectTransform, Anchor.Center, false, Anchor.TopCenter, 0.015f));
 
             CategoryFrames.Add(ConfigurationCategory.General, generalContentFrame);
             CategoryFrames.Add(ConfigurationCategory.Damage, damageContentFrame);
             CategoryFrames.Add(ConfigurationCategory.Combat, combatContentFrame);
             CategoryFrames.Add(ConfigurationCategory.Health, healthContentFrame);
+            CategoryFrames.Add(ConfigurationCategory.Tools, toolsContentFrame);
+            CategoryFrames.Add(ConfigurationCategory.Environment, environmentContentFrame);
 
             GUIFrame footer = GUIManager.CreateFrame(new Vector2(1f, 0.1f), frame.RectTransform, Anchor.BottomCenter, null, new Color(26, 35, 38, 255));
             GUILayoutGroup footerLeftLayoutGroup = GUIManager.CreateLayoutGroup(new Vector2(0.20f, 0.8f), footer.RectTransform, Anchor.CenterLeft, true, Anchor.CenterRight, 0.025f);
@@ -174,6 +184,8 @@ namespace BarotraumabHaptics.Source.GUI
             ConfigurationMenuGenerator.GenerateSettings(CategoryContents[ConfigurationCategory.Damage].RectTransform, configuration.Damage);
             ConfigurationMenuGenerator.GenerateSettings(CategoryContents[ConfigurationCategory.Combat].RectTransform, configuration.Combat);
             ConfigurationMenuGenerator.GenerateSettings(CategoryContents[ConfigurationCategory.Health].RectTransform, configuration.Health);
+            ConfigurationMenuGenerator.GenerateSettings(CategoryContents[ConfigurationCategory.Tools].RectTransform, configuration.Tools);
+            ConfigurationMenuGenerator.GenerateSettings(CategoryContents[ConfigurationCategory.Environment].RectTransform, configuration.Environment);
         }
     }
 }

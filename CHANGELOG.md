@@ -4,6 +4,30 @@ All notable changes to Barotrauma bHaptics will be documented here.
 
 ## [Unreleased]
 
+### Added
+- Added haptic feedback for welding tools.
+- Added haptic feedback for plasma cutters.
+- Added haptic feedback for fire extinguishers.
+- Added haptic feedback for watering cans.
+- Added submarine collision feedback with dynamic intensity scaling based on collision impact.
+- Added dynamic water pressure feedback based on the character's pressure exposure.
+- Added submarine crush feedback based on actual structural damage caused by excessive water pressure.
+- Added dedicated Tools and Environment configuration categories.
+- Added individual feedback toggles and intensity sliders for all new haptic effects.
+- Added configurable minimum and maximum intensity thresholds for submarine collisions and crush damage.
+- Added English and German localization for new configuration categories, settings and tooltips.
+
+### Changed
+- Extended the configuration system to support tool and environmental feedback.
+- Extended configuration validation to include new settings and their dependencies.
+- Extended the health manager to handle dynamic water pressure feedback.
+- Improved haptic feedback handling during submarine depth damage events.
+- Optimized structural damage detection to avoid unnecessary wall section calculations.
+- Improved haptic feedback patterns for selected existing effects.
+
+### Fixed
+- Fixed unintended explosion feedback during submarine crush events.
+
 ## [v0.2.0] - 2026-12-15
 
 ### Added
