@@ -4,7 +4,7 @@ All notable changes to Barotrauma bHaptics will be documented here.
 
 ## [Unreleased]
 
-## [0.3.0] - 2026-12-22
+## [v0.3.0] - 2026-12-22
 
 ### Added
 - Added haptic feedback for welding tools.
