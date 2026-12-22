@@ -13,6 +13,8 @@
 	<bhaptics.categories.damage>Damage</bhaptics.categories.damage>
 	<bhaptics.categories.combat>Combat</bhaptics.categories.combat>
 	<bhaptics.categories.health>Health</bhaptics.categories.health>
+	<bhaptics.categories.tools>Tools</bhaptics.categories.tools>
+	<bhaptics.categories.environment>Environment</bhaptics.categories.environment>
 	
 	<!-- Validation -->
 	<bhaptics.validation.saved.title>Configuration saved!</bhaptics.validation.saved.title>
@@ -20,6 +22,10 @@
 	<bhaptics.validation.failed>Configuration invalid!</bhaptics.validation.failed>
 	<bhaptics.validation.reset>Configuration reset!</bhaptics.validation.reset>
 	
+	<!-- Configuration -->
+	<bhaptics.configuration.migrate.success.title>Configuration Updated</bhaptics.configuration.migrate.success.title>
+	<bhaptics.configuration.migrate.success.desc>Configuration successfully updated. All existing settings have been preserved.\n\nNew options use default values.</bhaptics.configuration.migrate.success.desc>
+
 	<!-- General -->
 	<bhaptics.general.enabled>Enable bHaptics</bhaptics.general.enabled>
 	<bhaptics.general.enabled.tooltip>Enable or disable all bHaptics feedback.</bhaptics.general.enabled.tooltip>
@@ -80,4 +86,40 @@
 
 	<bhaptics.health.fire>Fire</bhaptics.health.fire>
 	<bhaptics.health.fire.tooltip>Enable haptic feedback when your character is exposed to fire.</bhaptics.health.fire.tooltip>
+	
+	<!-- Tools -->
+	<bhaptics.tools.weldingtool>Welding Tool</bhaptics.tools.weldingtool>
+	<bhaptics.tools.weldingtool.tooltip>Enable haptic feedback when your character is using a welding tool.</bhaptics.tools.weldingtool.tooltip>
+
+	<bhaptics.tools.plasmacutter>Plasma Cutter</bhaptics.tools.plasmacutter>
+	<bhaptics.tools.plasmacutter.tooltip>Enable haptic feedback when your character is using a plasma cutter.</bhaptics.tools.plasmacutter.tooltip>
+
+	<bhaptics.tools.fireextinguisher>Fire Extinguisher</bhaptics.tools.fireextinguisher>
+	<bhaptics.tools.fireextinguisher.tooltip>Enable haptic feedback when your character is using a fire extinguisher.</bhaptics.tools.fireextinguisher.tooltip>
+
+	<bhaptics.tools.wateringcan>Watering Can</bhaptics.tools.wateringcan>
+	<bhaptics.tools.wateringcan.tooltip>Enable haptic feedback when your character is using a watering can.</bhaptics.tools.wateringcan.tooltip>
+	
+	<!-- Environment -->
+	<bhaptics.environment.submarinecollision>Submarine Collision</bhaptics.environment.submarinecollision>
+	<bhaptics.environment.submarinecollision.tooltip>Enable haptic feedback when the submarine you are inside collides with its surroundings.</bhaptics.environment.submarinecollision.tooltip>
+
+	<bhaptics.environment.minimumimpactforce>Minimum Collision Impact</bhaptics.environment.minimumimpactforce>
+	<bhaptics.environment.minimumimpactforce.tooltip>Minimum collision impact required to trigger haptic feedback. Higher values prevent feedback from minor collisions.</bhaptics.environment.minimumimpactforce.tooltip>
+
+	<bhaptics.environment.maximumintensityforce>Full Intensity Impact</bhaptics.environment.maximumintensityforce>
+	<bhaptics.environment.maximumintensityforce.tooltip>Collision impact required to reach maximum haptic intensity. Lower values make collision feedback more sensitive.</bhaptics.environment.maximumintensityforce.tooltip>
+
+	<bhaptics.environment.waterpressure>Water Pressure</bhaptics.environment.waterpressure>
+	<bhaptics.environment.waterpressure.tooltip>Enable dynamic haptic feedback when your character is exposed to dangerous water pressure without sufficient pressure protection. Feedback intensity increases as pressure exposure progresses.</bhaptics.environment.waterpressure.tooltip>
+
+	<bhaptics.environment.submarinecrush>Submarine Crush</bhaptics.environment.submarinecrush>
+	<bhaptics.environment.submarinecrush.tooltip>Enable haptic feedback when your submarine suffers structural damage due to excessive water pressure.</bhaptics.environment.submarinecrush.tooltip>
+
+	<bhaptics.environment.minimumcrushdamage>Minimum Crush Damage</bhaptics.environment.minimumcrushdamage>
+	<bhaptics.environment.minimumcrushdamage.tooltip>Minimum structural damage caused by water pressure required to trigger haptic feedback. Higher values reduce feedback from minor structural damage.</bhaptics.environment.minimumcrushdamage.tooltip>
+
+	<bhaptics.environment.maximumintensitycrushdamage>Full Intensity Crush Damage</bhaptics.environment.maximumintensitycrushdamage>
+	<bhaptics.environment.maximumintensitycrushdamage.tooltip>Structural damage caused by water pressure required to reach maximum haptic intensity. Lower values make the feedback more sensitive.</bhaptics.environment.maximumintensitycrushdamage.tooltip>
+
 </infotexts>

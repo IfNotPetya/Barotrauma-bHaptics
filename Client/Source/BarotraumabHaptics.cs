@@ -39,7 +39,7 @@ namespace BarotraumabHaptics
             if (string.IsNullOrEmpty(key))
             {
                 DebugConsole.NewMessage("Unable to load apiKey!", Color.Red);
-                return;
+                return;   
             }
 
             NativeLibrary.SetDllImportResolver(typeof(BhapticsSDK2Wrapper).Assembly, ResolveNativeLibrary);
@@ -118,6 +118,7 @@ namespace BarotraumabHaptics
                 return;
 
             HealthManager.Update(deltaTime);
+            HealthManager.UpdateWaterPressure();
 
             if (_connectionTimer == null || _connectionTimer.ElapsedMilliseconds < 1000)
                 return;
@@ -126,6 +127,7 @@ namespace BarotraumabHaptics
 
             ConnectionManager.Refresh();
             DeviceManager.Refresh();
+            HapticManager.Refresh();
         }
 
         public void Dispose()

@@ -103,6 +103,12 @@ namespace BarotraumabHaptics.Source.Managers
                     return false;
                 }
 
+                if(!Migrate(loadedConfiguration))
+                {
+                    BarotraumabHaptics.DebugConsole.NewMessage("Failed to migrate configuration to newest version!", Color.Red);
+                    return false;
+                }
+
                 if (!Validate(loadedConfiguration))
                 {
                     BarotraumabHaptics.DebugConsole.NewMessage("Failed to validate configuration!", Color.Red);
@@ -146,13 +152,43 @@ namespace BarotraumabHaptics.Source.Managers
                 return false;
             if (configuration.Health == null || !ValidateSetting(configuration.Health))
                 return false;
+            if (configuration.Tools == null || !ValidateSetting(configuration.Tools))
+                return false;
+            if (configuration.Environment == null || !ValidateSetting(configuration.Environment))
+                return false;
 
             if (configuration.Damage.MinimumDamage >= configuration.Damage.MaximumIntensityDamage)
                 return false;
             if (configuration.Health.MinimumBPM > configuration.Health.MaximumBPM)
                 return false;
+            if (configuration.Environment.MinimumImpactForce > configuration.Environment.MaximumIntensityForce)
+                return false;
+            if (configuration.Environment.MinimumCrushDamage > configuration.Environment.MaximumIntensityCrushDamage)
+                return false;
 
             return true;
+        }
+
+        public static bool Migrate(ModConfiguration configuration)
+        {
+            if (configuration == null)
+                return false;
+
+            if (configuration.ConfigVersion == 1)
+            {
+                configuration.Tools ??= new ToolsSettings();
+                configuration.Environment ??= new EnvironmentSettings();
+                configuration.ConfigVersion = 2;
+                if(!Save(configuration))
+                {
+                    BarotraumabHaptics.DebugConsole.NewMessage("Failed to save migration configuration file.", Color.Red);
+                    return false;
+                }
+                BarotraumabHaptics.DebugConsole.NewMessage($"Configuration was migrated successfuly.", Color.Green);
+                Barotrauma.GUI.NotifyPrompt(TextManager.Get("bhaptics.configuration.migrate.success.title"), TextManager.Get("bhaptics.configuration.migrate.success.desc"));
+            }
+
+            return (configuration.ConfigVersion == 2);
         }
 
         public static bool ResetToDefaults()

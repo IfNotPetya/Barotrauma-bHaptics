@@ -29,6 +29,9 @@ namespace BarotraumabHaptics.Source.Patches
             float radius = __instance.CameraShakeRange;
             float distance = Vector2.Distance(character.WorldPosition, worldPosition);
 
+            if (HapticManager.ActiveSubmarineCrushCount > 0)
+                return;
+
             if (distance >= radius)
                 return;
 

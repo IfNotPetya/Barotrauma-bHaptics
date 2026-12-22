@@ -38,7 +38,8 @@ namespace BarotraumabHaptics.Source.Patches
 
             float offsetY = damageEvent == DAMAGE_EVENT.TORSO ? GetTorsoOffset(hitLimb, worldPosition) : 0f;
 
-            HapticManager.PlayEffect(GetEventId(damageEvent), GetEventIntensity(__result.Damage), 1f, angleAxis ? angleX : 0f, offsetY);
+            if(damageEvent != DAMAGE_EVENT.UNKNOWN)
+                HapticManager.PlayEffect(GetEventId(damageEvent), GetEventIntensity(__result.Damage), 1f, angleAxis ? angleX : 0f, offsetY);
 
 #if DEBUG
             BarotraumabHaptics.DebugConsole.NewMessage(

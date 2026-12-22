@@ -72,6 +72,27 @@ namespace BarotraumabHaptics.Source.Managers
 
         }
 
+        public static void UpdateWaterPressure()
+        {
+            Character character = Character.Controlled;
+
+            if (!ConfigurationManager.Configuration.Environment.WaterPressure.Enabled)
+                return;
+
+            if (character == null || character.IsDead || !ConnectionManager.IsConnected)
+                return;
+
+            if (HapticManager.IsEffectPlaying("water_pressure"))
+                return;
+
+            if (!character.NeedsAir || character.IsProtectedFromPressure || character.PressureTimer <= 0f)
+                return;
+
+            float intensity = Math.Clamp((character.PressureTimer / 100f), 0f, 1f);
+            intensity *= ConfigurationManager.Configuration.Environment.WaterPressure.Intensity;
+            HapticManager.PlayEffect("water_pressure", intensity);
+        }
+
         public static void Reset()
         {
             _heartbeatTimer = 0;
