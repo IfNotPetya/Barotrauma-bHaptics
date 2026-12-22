@@ -22,6 +22,10 @@
 	<bhaptics.validation.failed>Configuration invalid!</bhaptics.validation.failed>
 	<bhaptics.validation.reset>Configuration reset!</bhaptics.validation.reset>
 	
+	<!-- Configuration -->
+	<bhaptics.configuration.migrate.success.title>Configuration Updated</bhaptics.configuration.migrate.success.title>
+	<bhaptics.configuration.migrate.success.desc>Configuration successfully updated. All existing settings have been preserved.\n\nNew options use default values.</bhaptics.configuration.migrate.success.desc>
+
 	<!-- General -->
 	<bhaptics.general.enabled>Enable bHaptics</bhaptics.general.enabled>
 	<bhaptics.general.enabled.tooltip>Enable or disable all bHaptics feedback.</bhaptics.general.enabled.tooltip>
@@ -117,4 +121,5 @@
 
 	<bhaptics.environment.maximumintensitycrushdamage>Full Intensity Crush Damage</bhaptics.environment.maximumintensitycrushdamage>
 	<bhaptics.environment.maximumintensitycrushdamage.tooltip>Structural damage caused by water pressure required to reach maximum haptic intensity. Lower values make the feedback more sensitive.</bhaptics.environment.maximumintensitycrushdamage.tooltip>
+
 </infotexts>

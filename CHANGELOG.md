@@ -4,6 +4,8 @@ All notable changes to Barotrauma bHaptics will be documented here.
 
 ## [Unreleased]
 
+## [0.3.0] - 2026-12-22
+
 ### Added
 - Added haptic feedback for welding tools.
 - Added haptic feedback for plasma cutters.
@@ -14,7 +16,11 @@ All notable changes to Barotrauma bHaptics will be documented here.
 - Added submarine crush feedback based on actual structural damage caused by excessive water pressure.
 - Added dedicated Tools and Environment configuration categories.
 - Added individual feedback toggles and intensity sliders for all new haptic effects.
-- Added configurable minimum and maximum intensity thresholds for submarine collisions and crush damage.
+- Added configurable minimum and full intensity thresholds for submarine collisions and crush damage.
+- Added automatic configuration migration from configuration version 1 to version 2.
+- Added preservation of existing user settings during configuration migration.
+- Added automatic initialization of newly introduced configuration options with default values.
+- Added localized confirmation messages after successful configuration migration.
 - Added English and German localization for new configuration categories, settings and tooltips.
 
 ### Changed
@@ -23,10 +29,16 @@ All notable changes to Barotrauma bHaptics will be documented here.
 - Extended the health manager to handle dynamic water pressure feedback.
 - Improved haptic feedback handling during submarine depth damage events.
 - Optimized structural damage detection to avoid unnecessary wall section calculations.
-- Improved haptic feedback patterns for selected existing effects.
+- Improved several existing haptic feedback patterns with contributions from the bHaptics team.
+- Improved CPR feedback by adding TactSuit actuators to simulate upper-body muscle activity while performing chest compressions.
+- Extended fire feedback to include TactSleeves and TactVisor haptic patterns.
+- Improved upper arm damage feedback by adding additional TactSuit feedback to better distinguish upper arm injuries from forearm injuries.
+- Rebalanced right-handed rifle recoil by reducing intensity and coverage to better differentiate it from shotgun and heavy weapon recoil.
 
 ### Fixed
 - Fixed unintended explosion feedback during submarine crush events.
+- Fixed unsupported limb damage events triggering an `unknown` haptic event.
+- Prevented unsupported body parts from triggering unintended haptic playback.
 
 ## [v0.2.0] - 2026-12-15
 

@@ -19,16 +19,39 @@ Starting with v0.2.0, the mod uses the official Barotrauma Plugin API instead of
 
 ## Features
 
-- Localized damage feedback
+### Damage and Combat
+
+- Localized damage feedback based on the affected body part
+- Distinct feedback for upper arm and forearm injuries
 - Ranged weapon recoil
 - Melee weapon feedback
 - Directional explosion feedback
+- Dynamic damage intensity scaling
+
+### Health
+
 - Dynamic heartbeat based on health and oxygen levels
 - Death heartbeat
 - Electric shock feedback
 - Fire feedback
 - CPR feedback for both the patient and the rescuer
 - Automatic heartbeat suppression while receiving CPR
+
+### Tools
+
+- Welding tool feedback
+- Plasma cutter feedback
+- Fire extinguisher feedback
+- Watering can feedback
+
+### Environment
+
+- Submarine collision feedback with dynamic intensity scaling based on collision impact
+- Dynamic water pressure feedback based on the character's pressure exposure
+- Submarine crush feedback based on actual structural damage caused by excessive water pressure
+
+### General
+
 - Startup feedback
 - Automatic reconnection to the bHaptics Player
 - Configurable effects and intensity
@@ -36,6 +59,7 @@ Starting with v0.2.0, the mod uses the official Barotrauma Plugin API instead of
 - Automatic initialization directly from the main menu
 - Custom JSON-based configuration system
 - Automatic configuration backups
+- Automatic configuration migration between supported configuration versions
 - Native configuration menu with English and German localization
 - Individual feedback toggles, intensity sliders and localized tooltips
 - Customizable menu keybind
@@ -97,6 +121,8 @@ Press **F9** (default) to open the configuration menu from the main menu or duri
 | Damage | Damage feedback, intensity, minimum damage and full intensity damage threshold. |
 | Combat | Ranged weapon recoil, melee weapon feedback and explosions. |
 | Health | Dynamic heartbeat, health and oxygen thresholds, minimum and maximum heart rate, CPR, death heartbeat, electric shock and fire feedback. |
+| Tools | Individual feedback toggles and intensity settings for welding tools, plasma cutters, fire extinguishers and watering cans. |
+| Environment | Submarine collisions, water pressure and submarine crush feedback, including configurable minimum and full intensity thresholds for collisions and crush damage. |
 
 Individual effects can be enabled or disabled, and their intensity can be adjusted. Intensity sliders are disabled when their corresponding feedback is disabled, without losing the configured intensity.
 
@@ -122,9 +148,27 @@ The configuration system validates values when loading and saving, uses temporar
 
 For manual recovery or troubleshooting, see the [Troubleshooting Guide](TROUBLESHOOTING.md#5-configuration-issues).
 
+### Automatic configuration migration
+
+Starting with v0.3.0, the configuration system supports automatic migration between supported configuration versions.
+
+When an older supported configuration is detected, the plugin automatically updates it to the latest configuration format while preserving existing user settings.
+
+New configuration options are initialized with their default values. A localized confirmation message is displayed after a successful migration.
+
+No manual configuration changes are required.
+
+### Upgrading from v0.2.0
+
+Version 0.3.0 introduces configuration version 2, which adds the new Tools and Environment configuration categories.
+
+Existing configuration files using configuration version 1 are automatically migrated to version 2.
+
+All existing settings are preserved, and newly introduced settings use their default values.
+
 ### Upgrading from v0.1.0
 
-Version 0.2.0 introduces a completely new configuration system and replaces the previous LuaCs-based implementation.
+Version 0.2.0 introduced a completely new configuration system and replaced the previous LuaCs-based implementation.
 
 Existing LuaCs configuration values are not automatically migrated. A new configuration file will be created using the default settings.
 
@@ -194,6 +238,8 @@ Thanks to:
 - FakeFish and Undertow Games for Barotrauma, making the game's source code publicly available and providing the official Plugin API.
 - The LuaCs for Barotrauma developers for making C# modding possible and providing the foundation for the initial version of this project.
 - The HarmonyX developers.
-- bHaptics for providing the SDK, haptic effect library and development support.
+- The bHaptics team for providing the SDK, haptic effect library, development support, testing and valuable improvements to several haptic feedback patterns.
+
+Special thanks to the bHaptics team for taking the time to test this project and directly contributing improvements to the haptic experience.
 
 This is an independently developed community plugin and is not affiliated with the developers of Barotrauma.

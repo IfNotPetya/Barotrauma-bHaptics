@@ -39,7 +39,7 @@ namespace BarotraumabHaptics
             if (string.IsNullOrEmpty(key))
             {
                 DebugConsole.NewMessage("Unable to load apiKey!", Color.Red);
-                return;
+                return;   
             }
 
             NativeLibrary.SetDllImportResolver(typeof(BhapticsSDK2Wrapper).Assembly, ResolveNativeLibrary);

@@ -35,8 +35,12 @@ Do not enable both a local and a Steam Workshop installation of Barotrauma bHapt
 | `PluginThrewException` | An unexpected error occurred during plugin execution. |
 | `Unable to load DLL 'bhaptics_library'` | The native bHaptics library or one of its dependencies could not be loaded. |
 | `Dependency resolution failed` | Missing plugin files or an incorrect installation structure. |
+| `Failed to validate configuration!` | Invalid configuration values or missing configuration settings. |
+| `Failed to migrate configuration to newest version!` | An unsupported configuration version or unsuccessful configuration migration. |
 
 If you encounter any of these errors while using an official release, try reinstalling the plugin before reporting the issue.
+
+For configuration-related errors, refer to [Configuration issues](#5-configuration-issues).
 
 Do not manually copy SDK libraries into the Barotrauma installation directory. All required plugin dependencies should be included in the release.
 
@@ -79,6 +83,7 @@ If your devices are connected but you do not receive feedback, open the configur
 - Make sure the global intensity is greater than zero.
 - Make sure the corresponding haptic effect is enabled.
 - Check the individual effect intensity.
+- Check any applicable minimum intensity thresholds.
 - Make sure you are controlling a character in an active game session when testing gameplay-related effects.
 - Check the in-game console for playback errors.
 
@@ -88,9 +93,145 @@ Startup feedback can also be disabled individually in the configuration.
 
 Unlike gameplay-related effects, startup feedback can be triggered directly from the main menu.
 
+### Damage feedback is missing
+
+- Make sure Damage Feedback is enabled under Damage.
+- Check the configured minimum damage threshold.
+- Check the configured damage intensity.
+- Make sure the affected body part has a supported haptic pattern.
+
+Damage below the configured minimum damage threshold may not trigger feedback.
+
+Starting with v0.3.0, damage events affecting unsupported body parts are intentionally ignored. These events previously attempted to trigger an `unknown` haptic event.
+
+Missing feedback for unsupported body parts, such as feet, is expected behavior.
+
+### Upper arm and forearm feedback feel different
+
+Starting with v0.3.0, upper arm damage feedback includes additional TactSuit feedback to make upper arm injuries easier to distinguish from forearm injuries.
+
+This behavior is intentional.
+
+### Weapon recoil feels different after updating
+
+Version 0.3.0 introduces adjustments to selected weapon recoil patterns.
+
+Rifle recoil has been adjusted to use a smaller coverage area and lower intensity to better distinguish it from shotgun and heavy weapon recoil.
+
+If the feedback feels too weak or too strong, adjust the corresponding intensity setting under Combat.
+
+### Heartbeat feedback is missing
+
+- Make sure dynamic heartbeat feedback is enabled under Health.
+- Check the configured health and oxygen thresholds.
+- Check the minimum and maximum heart rate settings.
+- Check the configured heartbeat intensity.
+
+Dynamic heartbeat feedback depends on the character's current health and oxygen levels.
+
+Heartbeat feedback is automatically suppressed while the character is receiving CPR.
+
+### CPR feedback is missing
+
+- Make sure CPR feedback is enabled under Health.
+- Check the corresponding feedback intensity.
+- Make sure CPR is actively being performed or received.
+- Verify that your supported devices are connected.
+
+Performing CPR and receiving CPR use different haptic patterns.
+
+Starting with v0.3.0, performing CPR also includes additional TactSuit feedback to simulate upper-body muscle activity during chest compressions.
+
+### Fire feedback is missing
+
+- Make sure fire feedback is enabled under Health.
+- Check the configured fire feedback intensity.
+- Verify that your supported devices are connected.
+
+Starting with v0.3.0, fire feedback includes haptic patterns for the TactSuit and TactSleeves.
+
+### Tool feedback is missing
+
+Starting with v0.3.0, tool feedback can be configured individually under Tools.
+
+The following tools are supported:
+
+- Welding tools
+- Plasma cutters
+- Fire extinguishers
+- Watering cans
+
+If tool feedback is missing:
+
+- Make sure the corresponding tool feedback is enabled.
+- Check the individual tool intensity.
+- Make sure the tool is actively being used.
+- Make sure the tool is functional and has the required resources, if applicable.
+- Check whether the issue also occurs with an unmodified vanilla tool.
+
+Simply equipping or holding a tool does not necessarily trigger feedback.
+
+Custom tools introduced by other mods may behave differently or may not be supported.
+
+### Submarine collision feedback is missing
+
+- Make sure submarine collision feedback is enabled under Environment.
+- Check the configured collision feedback intensity.
+- Check the minimum and full intensity collision thresholds.
+- Verify that the collision is strong enough to exceed the configured minimum threshold.
+
+Submarine collision feedback dynamically scales with collision impact.
+
+Minor collisions may produce weak feedback or no feedback at all, depending on your configuration.
+
+If collision feedback feels too sensitive, increase the configured thresholds.
+
+### Water pressure feedback is missing
+
+- Make sure water pressure feedback is enabled under Environment.
+- Check the configured water pressure intensity.
+- Make sure your character is actually exposed to water pressure.
+- Check whether your current equipment protects your character from pressure exposure.
+
+Water pressure feedback is based on the character's pressure exposure.
+
+Being underwater or reaching a certain submarine depth alone does not necessarily trigger water pressure feedback.
+
+### Submarine crush feedback is missing
+
+- Make sure submarine crush feedback is enabled under Environment.
+- Check the configured crush feedback intensity.
+- Check the minimum and full intensity crush damage thresholds.
+- Make sure the submarine is actually taking structural damage caused by excessive water pressure.
+
+Submarine crush feedback is based on actual structural damage caused by excessive water pressure.
+
+Reaching the submarine's crush depth alone does not necessarily trigger feedback.
+
+Small amounts of structural damage may produce weak feedback or no feedback at all, depending on your configuration.
+
+### Explosion feedback no longer triggers during submarine crush events
+
+This behavior is intentional.
+
+Starting with v0.3.0, submarine crush events use their own dedicated haptic feedback instead of unintentionally triggering explosion feedback.
+
+Submarine crush feedback can be configured separately under Environment.
+
+### Feedback feels too strong or distracting
+
+- Reduce the global intensity under General.
+- Reduce the intensity of individual effects.
+- Adjust the minimum and full intensity thresholds where available.
+- Disable individual effects that you do not want to receive.
+
+Multiple haptic effects may occur simultaneously during gameplay, which can increase the perceived intensity.
+
 ## 5. Configuration issues
 
-Starting with v0.2.0, Barotrauma bHaptics uses a custom JSON-based configuration system with a native configuration menu. Press F9 (default) to open the menu from the main menu or during gameplay.
+Starting with v0.2.0, Barotrauma bHaptics uses a custom JSON-based configuration system with a native configuration menu.
+
+Press F9 (default) to open the menu from the main menu or during gameplay.
 
 Configuration files are stored in the following directory, relative to the Barotrauma installation:
 
@@ -117,6 +258,8 @@ In particular:
 
 - Minimum Damage must be lower than Full Intensity Damage.
 - Minimum Heart Rate must not be higher than Maximum Heart Rate.
+- Minimum collision thresholds should be lower than their corresponding full intensity thresholds.
+- Minimum crush damage thresholds should be lower than their corresponding full intensity thresholds.
 - Intensity and threshold values must remain within their supported ranges.
 
 If saving fails even with valid values, check the debug console for validation or file-writing errors and make sure the configuration directory is writable.
@@ -132,7 +275,9 @@ The menu remains open after a failed save, and the active configuration is not r
 
 ### An intensity slider is disabled
 
-Enable the corresponding feedback option using its checkbox. Disabling an effect also disables its intensity slider, but preserves the configured intensity.
+Enable the corresponding feedback option using its checkbox.
+
+Disabling an effect also disables its intensity slider, but preserves the configured intensity.
 
 ### Resetting through the configuration menu
 
@@ -146,10 +291,73 @@ If the plugin cannot initialize or the menu cannot be opened, use the manual rec
 
 - Check the in-game console for configuration errors.
 - Make sure the configuration file contains valid JSON.
-- Make sure configuration categories and feedback settings are not null and that numeric values satisfy their supported ranges and relationships.
+- Make sure the configuration version is supported.
+- Make sure configuration categories and feedback settings are not null.
+- Make sure numeric values satisfy their supported ranges and relationships.
 - Make sure Barotrauma has permission to read and write the configuration directory.
 
 If the configuration cannot be initialized, the plugin will not start.
+
+### Automatic configuration migration
+
+Starting with v0.3.0, Barotrauma bHaptics supports automatic configuration migration.
+
+The configuration version is stored separately from the plugin version.
+
+| Plugin version | Configuration version |
+|---|---|
+| v0.1.0 | Legacy LuaCs configuration |
+| v0.2.0 | 1 |
+| v0.3.0 | 2 |
+
+When upgrading from configuration version 1 to version 2, the plugin automatically:
+
+- Preserves existing configuration values.
+- Initializes missing Tools settings.
+- Initializes missing Environment settings.
+- Assigns default values to newly introduced settings.
+- Updates the configuration version.
+- Saves the migrated configuration.
+- Displays a localized confirmation message.
+
+No manual configuration changes are required during a successful migration.
+
+### A configuration update message appears after updating
+
+If you receive the following message after updating the plugin:
+
+> Configuration successfully updated. All existing settings have been preserved.
+>
+> New options use default values.
+
+The configuration has been migrated successfully.
+
+This is expected behavior and does not indicate an error.
+
+You can review the newly introduced settings under Tools and Environment.
+
+### Configuration migration fails
+
+If the debug console displays any of the following messages:
+
+- `Failed to migrate configuration to newest version!`
+- `Failed to save migration configuration file.`
+- `Failed to validate configuration!`
+
+Check the following:
+
+- Make sure the configuration file contains valid JSON.
+- Make sure the configuration directory is writable.
+- Make sure the configuration file is not read-only.
+- Make sure another application is not preventing the configuration file from being written.
+- Make sure you are using a supported configuration version.
+- Check whether you are attempting to use a configuration created by a newer plugin version.
+
+Do not manually change `ConfigVersion` to bypass configuration migration.
+
+Changing the version number alone does not create missing settings or guarantee compatibility.
+
+If the issue persists, restore a previous configuration or reset the configuration manually.
 
 ### Restoring a previous configuration
 
@@ -161,6 +369,8 @@ If the configuration cannot be initialized, the plugin will not start.
 
 Configuration backups are not restored automatically.
 
+If the restored configuration uses an older supported configuration version, the plugin will attempt to migrate it again.
+
 ### Resetting the configuration manually
 
 1. Close Barotrauma.
@@ -170,11 +380,27 @@ Configuration backups are not restored automatically.
 
 A new configuration file containing the default settings will be created automatically.
 
+### Upgrading from v0.2.0
+
+Existing configuration files are automatically migrated from configuration version 1 to version 2.
+
+Existing settings are preserved, and the new Tools and Environment settings are initialized with their default values.
+
+Deleting your existing configuration file is normally unnecessary.
+
 ### Upgrading from v0.1.0
 
 Previous LuaCs configuration values are not automatically migrated to the new JSON-based configuration system.
 
-When upgrading to v0.2.0, a new configuration file will be created using the default settings.
+When upgrading from v0.1.0, a new configuration file will be created using the default settings.
+
+### Downgrading to an older version
+
+Older plugin versions may not support configuration files created by newer versions.
+
+Before downgrading, create a separate backup of your configuration files.
+
+If the older plugin version fails to initialize, restore a compatible configuration backup or allow the plugin to generate a new configuration using its default settings.
 
 ## 6. Supported devices
 
@@ -191,6 +417,8 @@ When upgrading to v0.2.0, a new configuration file will be created using the def
 
 Development and hardware testing are primarily performed using a TactSuit Air and TactSleeves.
 
+Not every haptic effect uses every supported device.
+
 Feedback from users with other devices is appreciated.
 
 ## 7. Multiplayer
@@ -203,7 +431,10 @@ If feedback behaves differently in multiplayer:
 
 - Check whether the issue also occurs in singleplayer.
 - Check for potential conflicts with other installed mods or plugins.
+- Check whether the affected gameplay event is correctly reproduced on your client.
 - Include your multiplayer environment when reporting the issue.
+
+Some gameplay events may behave differently depending on multiplayer synchronization and server-side modifications.
 
 ## 8. Issues after a game update
 
@@ -228,9 +459,23 @@ A successful initialization should include messages similar to:
 - `Barotrauma bHaptics Integration loaded successfully`
 - `Connection: Uninitialized -> Connected`
 
-The exact log prefix may vary. Configuration validation failures may be logged as `Failed to validate configuration!`.
+A successful configuration migration may also include:
 
-Common connection states:
+- `Configuration was migrated successfully.`
+
+The exact log prefix may vary.
+
+### Common configuration messages
+
+| Message | Description |
+|---|---|
+| `Configuration initialized.` | Configuration initialized successfully. |
+| `Configuration was migrated successfully.` | An older configuration was successfully migrated. |
+| `Failed to validate configuration!` | One or more configuration values failed validation. |
+| `Failed to migrate configuration to newest version!` | The configuration could not be migrated to the supported version. |
+| `Failed to save migration configuration file.` | The migrated configuration could not be saved. |
+
+### Common connection states
 
 | State | Description |
 |---|---|
@@ -260,7 +505,11 @@ Include:
 - Other installed mods and plugins
 - A description of the issue
 - Steps to reproduce the issue
+- Affected haptic effects or devices
+- Relevant configuration settings
 - Relevant logs
+
+For configuration migration issues, please also include the previous plugin version and configuration version, if known.
 
 [Report an issue on GitHub](https://github.com/IfNotPetya/Barotrauma-bHaptics/issues/new/choose)
 

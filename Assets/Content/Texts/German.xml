@@ -20,6 +20,10 @@
 	<bhaptics.validation.failed>Ungültige Einstellungen!</bhaptics.validation.failed>
 	<bhaptics.validation.reset>Einstellungen zurückgesetzt!</bhaptics.validation.reset>
 
+	<!-- Configuration -->
+	<bhaptics.configuration.migrate.success.title>Konfiguration aktualisiert</bhaptics.configuration.migrate.success.title>
+	<bhaptics.configuration.migrate.success.desc>Konfiguration erfolgreich aktualisiert. Alle bisherigen Einstellungen wurden beibehalten.\n\nNeue Optionen verwenden Standardwerte.</bhaptics.configuration.migrate.success.desc>
+	
 	<!-- General -->
 	<bhaptics.general.enabled>bHaptics aktivieren</bhaptics.general.enabled>
 	<bhaptics.general.enabled.tooltip>Aktiviert oder deaktiviert sämtliche haptischen Effekte von bHaptics.</bhaptics.general.enabled.tooltip>
